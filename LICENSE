@@ -1,0 +1,37 @@
+liquidOS License
+Copyright (c) 2026 Wade (liquidOS). All rights reserved.
+
+This license covers liquidOS from version 2.7 on: the app (liquidOS.apk), its installer, its texts and its images.
+Version 2.6 and earlier were published under the MIT License and keep it.
+
+You may, free of charge:
+  1. Install and use liquidOS on your own devices, as many as you like.
+  2. Customise it with what it offers: its settings, icon packs, wallpapers, weather and theme files (config.json).
+  3. Share a link to this page or to its releases, and show liquidOS in pictures, videos and reviews.
+
+Without written permission from the author you may not:
+  1. Publish, share or sell modified versions of liquidOS, or an app made from it.
+  2. Sell it, rent it, or include it in a product or a paid service.
+  3. Upload it to other stores or download sites.
+  4. Decompile it or extract its code or its design, except where the law allows it regardless of this license.
+  5. Remove its name, its credits or its notices, or present it as yours.
+
+Work by other people
+  liquidOS contains work by others, which stays under its own license. Nothing here limits the rights those licenses
+  give you over their work:
+  - cleanyourtv by Gathin and its contributors (MIT): LICENSES/cleanyourtv-MIT.txt. The debloat lists in examples/
+    come from it.
+  - Libraries and adapted code (Apache License 2.0): LICENSES/Apache-2.0.txt
+  - The Outfit typeface (SIL Open Font License 1.1): LICENSES/Outfit-OFL.txt
+  The full list is in THIRD-PARTY-NOTICES.md.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. TO THE EXTENT THE LAW ALLOWS, THE
+AUTHOR IS NOT LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM ITS USE.
+
+This license ends if you break it. To ask for permission: https://x.com/wade9_
+
+---
+
+En resumen, en español (el texto de arriba es el que vale): puedes usar liquidOS gratis en tus dispositivos y
+personalizarlo desde sus ajustes. No puedes publicar versiones modificadas, venderlo, subirlo a otros sitios ni
+presentarlo como tuyo sin permiso escrito del autor.
