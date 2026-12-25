@@ -35,7 +35,7 @@ with the widgets, in the order you choose. (Titles and pictures are blurred in t
 | ![Home with the market widget](docs/liquidos/home-widgets.jpg) | ![Night mode panel](docs/liquidos/night-mode.jpg) |
 | **Widgets**: market ticker, now playing, calendar | **Night mode**: artificial dimming, warm light, real TV brightness |
 | ![Wallpaper menu](docs/liquidos/wallpaper-menu.jpg) | ![Upload a wallpaper from a phone](docs/liquidos/upload-from-phone.jpg) |
-| **Wallpapers** in folders: OLED black, rotating, colours, NASA, Retro, uploads | **Upload from phone**: scan the QR code, pick a photo, it becomes the wallpaper |
+| **Wallpapers** (the menu before 2.8, now a full-screen gallery) | **Upload from phone**: scan the QR code, pick one or several photos |
 | ![Calendar](docs/liquidos/calendar.jpg) | ![Launcher settings](docs/liquidos/settings.jpg) |
 | **Calendar** pill with the upcoming events of the TV's Google accounts | **Launcher settings**: home, icon packs, glass, motion, system |
 | ![Liquid Glass icons](docs/liquidos/glass-icons.jpg) | |
@@ -48,11 +48,11 @@ with the widgets, in the order you choose. (Titles and pictures are blurred in t
   time left. Finished videos, short clips, live streams without a length and music apps are left out.
 - **Back to the exact minute**: OK reopens the video through the app's own player while it is still open. On
   YouTube it opens the video at the minute you stopped even after the app was closed: YouTube's player does not
-  say which video it is, so liquidOS finds it once by a YouTube search for the title and channel (and takes
-  YouTube's own picture for the card). SmartTube gets the same link; other apps open on their home screen.
+  say which video it is, so, if you switch on *Privacy and accounts > Find YouTube videos*, liquidOS finds it
+  once by a YouTube search for the title and channel (and takes YouTube's own picture for the card). SmartTube gets the same link; other apps open on their home screen.
 - **An X under each card** takes it off the list: Down from a card reaches it, so Left and Right go straight
   from card to card.
-- **Pick the apps** it follows in *Launcher settings > Continue watching*; new apps start switched on.
+- **Pick the apps** it follows in *Launcher settings > Widgets*; new apps start switched on.
 - **Your rules**, in the same place: delete videos after 1 to 30 days (or never), show a video only after
   watching part of it (30 s, or 5 to 50%), the shortest video it keeps (1 to 20 min), when a video counts as
   finished (90, 95 or 98%) and how many cards Home shows (2 to 8). Changes apply at once, to the list too.
@@ -68,11 +68,20 @@ with the widgets, in the order you choose. (Titles and pictures are blurred in t
   Liquid Glass and motion) and the glass is rendered again on every frame while things move, with lifted cards
   and larger icons: it looks smoother and more alive, but it uses more GPU and memory, so it depends on the TV.
 - **Apple TV style focus**: a soft light follows the focused tile and the top buttons.
-- **Two icon packs**: *Stock* (each app's own banner) and *Liquid Glass* (the logo alone on frosted glass).
-  The Glass pack cuts each app's logo out of its banner or icon, so a few apps can come out wrong (cropped,
+- **Nine icon packs**, from *Stock* (each app's own banner) to *Liquid Glass*, *Gradient* or *OLED*, and a style of its own
+  for any app: hold OK on it.
+  All but Stock cut each app's logo out of its banner or icon, so a few apps can come out wrong (cropped,
   too dark or with leftover background); switch back to Stock if one looks off.
 - **Top bar**: calendar, night mode, Wi-Fi (icon only, crossed out when offline) and Settings.
 - **Glass clock** styles, greeting and date.
+- **Profiles**: up to six people, each with their own wallpaper, dock, widgets and history, with an optional PIN. The apps
+  keep the account they have open.
+
+### Weather
+- **Beside the clock**, for a city you pick by name, with the next hours and the week.
+- **As a background**, off to begin with: rain, snow, storms, clouds and fog over your wallpaper, or the whole sky, with the
+  sun, the clouds and the moon as they are in that city. Drops and snow land on the dock and the widgets.
+- **You choose** the frames (15, 30 or 60), the detail and what it gives up while you use the remote.
 
 ### Widgets
 - **One sliding row**: the market card, now playing and Continue watching share a row that glides sideways
@@ -81,20 +90,27 @@ with the widgets, in the order you choose. (Titles and pictures are blurred in t
 - **Market**: BTC, ETH, S&P 500 and more, with a 24 h sparkline. The card keeps its size as it rotates
   between assets.
 - **Now playing**: the music or video playing on the TV, with controls.
-- **Calendar**: upcoming events from the Google accounts signed in on the TV, with a reminder.
+- **Calendar** (off until you switch it on): upcoming events from the calendars you choose, with a reminder.
+- **Guest mode** hides the calendar, Continue watching and the Wi-Fi name, and writes nothing down meanwhile.
 
 ### Night mode
 - **Artificial dimming** up to 100 % and **warm light** over every app.
 - **Real TV brightness** on TVs with their own panel (boxes on HDMI explain why it is not available).
 
 ### Wallpapers
-- **None (OLED black)**, **background from the focused app's icon**, **rotating wallpapers** from Wikimedia
-  Commons by category (with the photo credit on screen), **colour gradients**, a **NASA** folder (Hubble and
-  Webb images, credited) and a **Retro** folder.
-- **Upload from phone**: the TV shows a QR code; the phone opens a page served by the TV on the home network,
-  picks a photo (or pastes a link), and the TV crops it to 16:9 and applies it at once. The page only works
-  while the QR code is on screen, carries a one-time token and accepts images only. Uploaded wallpapers get
-  their own folder with an **X** to delete each one.
+- **A full-screen gallery**: liquidOS (space, nature, abstract, retro), Explore, My photos, Favourites, colours, by
+  time of day, adaptive (follows the focused app) and OLED black.
+- **Preview on the real Home** before applying: OK on a picture shows it behind your own dock and widgets. From there
+  you can also customise it, mark it as a favourite or add it to the rotation.
+- **Explore** brings featured photographs from Wikimedia Commons by category, with their author and licence.
+- **Customise**: dim, blur, framing, the fade between pictures, and *Keep text readable*, which darkens only the bright
+  areas behind the clock and the dock.
+- **Rotation** from Explore, your photos, favourites, liquidOS or your own selection. In random order none comes back
+  until all have been shown, and it moves on only while Home is on screen.
+- **Upload from phone**: the TV shows a QR code; the phone opens a page served by the TV on the home network and picks
+  one or several photos (or pastes a link). They go to My photos. The page only works while the QR code is on screen,
+  carries a one-time token and accepts images only.
+- **Storage** shows what the pictures take up and clears what nobody kept.
 
 ### Performance
 - About 100 MB of RAM on Home on a 2 GB box, 0 % CPU when idle.
@@ -123,17 +139,28 @@ A one-step installer for Windows: double-click **`liquidOS Installer.cmd`** and 
 4. **Shows what it will do** in plain words and asks before touching anything.
 5. **Backs the TV up** on the PC first: which apps are on and off, the Home app, the system settings, the TV
    details, and optionally the APKs of the apps you installed.
-6. **Debloater**: turns off the factory ads, trackers and extras from that model's list (147 models in
-   `examples/`). Apps are disabled, never deleted. It keeps the Google setup app while it owns the saved
-   Wi-Fi network, and never touches the apps that drive the HDMI inputs.
-7. **Installs liquidOS** and grants its permissions (calendar, night mode, real brightness, now playing).
-8. **Makes liquidOS the Home screen** safely: it first checks that liquidOS starts, and if Home does not
+6. **Installs liquidOS**, then asks which optional permissions to give it (calendar, now playing, night mode, real
+   brightness). The answer is no unless you say yes.
+7. **Makes liquidOS the Home screen** safely: it first checks that liquidOS starts, and if Home does not
    take, the factory Home is put back so the TV is never left without one. On Google TV it walks you through
    re-joining the Wi-Fi once when the Google setup app still owns the network.
+8. **Debloater** (optional, no by default): turns off the factory ads, trackers and extras from that model's list
+   (147 models in `examples/`). Apps are disabled, never deleted. It keeps the Google setup app while it owns the
+   saved Wi-Fi network, and never touches the apps that drive the HDMI inputs.
 9. **Copies a theme** with its wallpapers.
 
 **Undo**: open the installer again and choose 2. It reads the backup and turns the factory apps and the
 factory Home back on.
+
+### Updating
+
+- **From 2.6 on**: *Launcher settings > Updates > Search for updates* downloads the new version and shows **Update**.
+- **From an older version**, on the TV itself: open the **Downloader** app (by AFTVnews), enter
+  the code **`5712987`** and choose Install. The code always gives the latest version
+  (`github.com/xvexera/liquidOS/releases/latest/download/liquidOS.apk`). Your settings stay. The first time, Android asks you to allow Downloader to install apps.
+
+If Android says the app was not installed, the launcher you have was signed with another key (for example, one you built
+yourself): it has to be removed first, and its settings go with it.
 
 ### Requirements
 - A Windows 10 or 11 PC on the same Wi-Fi as the TV.
@@ -147,14 +174,18 @@ factory Home back on.
 **liquidOS collects nothing.** No accounts, no analytics, no ads, no crash reporting, no tracking of any kind,
 and no server of mine that your TV or PC talks to.
 
+- **Personal features ask first**: the calendar and the YouTube search are off until you switch them on, and the
+  installer grants their permissions only if you say yes.
 - **Everything stays on the TV**: your settings, uploaded wallpapers, calendar events and the Continue watching
   list never leave it. The calendar is read on the TV only to show your next events.
 - **The only internet requests** go straight from the TV to public services, without any personal data, and
   only when you use those features:
-  - **Wikimedia Commons**, for the rotating wallpapers.
+  - **Wikimedia Commons**, for Explore and the wallpapers that rotate from it.
   - **Binance** and **Yahoo Finance**, for the prices in the market widget (only when the widget is on).
-  - **YouTube**, once per YouTube video in Continue watching: a search for its title and channel, to find the
+  - **YouTube**, only with *Find YouTube videos* on, once per video in Continue watching: a search for its title and channel, to find the
     video and open it at the right minute, and its picture. Nothing else is sent, and nothing about you.
+  - **Open-Meteo**, for the weather, only once you pick a city: it gets the name you search for and the coordinates of the
+    city you choose, not where the TV is.
   - **GitHub**, to look for a new version of liquidOS and download it, only when you press *Search for updates*.
   - **A link you paste yourself** when uploading a wallpaper from your phone.
 - **Upload from phone** works only on your home network: the TV serves the page itself, only while the QR code
@@ -163,6 +194,7 @@ and no server of mine that your TV or PC talks to.
   never reads where you are.
 - **The installer** runs on your PC and talks only to your TV on your network. It downloads Google's ADB tools
   from Google if they are missing. Backups are saved in a folder on your PC and are never uploaded.
+  They list your apps and settings: do not share the `backup` folder.
 - **The debloater** turns off the TV's factory trackers and ads: it shares less with the TV maker, not more.
 
 ## Changelog

@@ -3,7 +3,100 @@
 What changed in liquidOS, newest first. For the project it grew from, see the
 [cleanyourtv releases](https://github.com/Gathin23/cleanyourtv/releases).
 
-## 2026-12-25
+## 2026-12-25 (2.8)
+
+### Wallpapers, from scratch
+- **A full-screen gallery** instead of the menu: liquidOS, Explore, My photos, Favourites, colours, by time of day,
+  adaptive and OLED black. Six new scenes: mountains, dunes, waves, spheres, synthwave and stripes.
+- **Preview on the real Home** before applying, with the glass already showing the new picture.
+- **Customise**: dim, blur, framing, fade, and *Keep text readable*, which darkens only the bright areas behind the clock
+  and the dock.
+- **One rotation** from any source or your own selection. Random order goes through all before repeating, and a
+  picture that cannot be read is skipped.
+- **Several photos at once** from the phone. They go to My photos instead of replacing the wallpaper.
+- **Storage** page. What you had (photos, rotation, interval, credit) is carried over.
+
+### Glass and dock closer to tvOS 26
+- **Clear glass**: the white tint and the sheen are nearly gone. The rim folds the wallpaper back on itself, as a thick
+  piece of glass does, with a hairline of light that takes the colours behind it. The line where the picture turns is
+  read from a smoother copy, so stars do not become streaks.
+- **Dock**: the focused app grows 18% and stays centred, at the same distance from every edge of the dock, and the
+  corners of both share a centre.
+- **The dock keeps its frame while it scrolls**: it used to switch to a plainer glass on the way, and its top faded out
+  under the widgets.
+- **Widget cards rise with focus** like the apps in the dock: they grow, come in from the side focus came from and land.
+
+### Profiles
+- **Up to six people on one Home**, each with their own wallpaper, photos, dock and order, widgets, calendars and
+  Continue watching history. What you have today is the main profile, in the same place as before.
+- **An avatar in the top bar** switches between them without a restart. It is only there with more than one profile.
+- A new profile starts with your apps in the same order, and with the calendar, Continue watching and Now playing off.
+- **PIN** of four digits for any profile. The one of the main profile opens them all.
+- **Ask who is watching**, once when the TV starts. Off unless you want it.
+- Profiles belong to the launcher. YouTube, Spotify, Netflix and the others keep the account they have open.
+
+### Icon packs
+- **Nine looks for every app tile**: Stock, Liquid Glass, Liquid Dark, Liquid Light, Gradient, Ambient, Monochrome, OLED
+  and White Glass. Each one is made on the TV from the logo the app itself brings, cut from its banner or its adaptive
+  icon, trimmed and evened out in size. A banner that cannot be cut goes whole inside the tile.
+- **A picker that shows them**: a real tile with the name under it in Launcher settings. OK, then Left and Right.
+- **Hold OK on an app** for its own style, logo, background colour and size, with the tile changing as you go, and one
+  row to undo it all. App info is in the same menu.
+
+### Weather
+- **Beside the clock**: an animated icon and the temperature of a city you pick by name. The TV is never located
+  for it. OK opens the next hours, feels like, humidity, wind and the week.
+- **Weather background**, off to begin with: rain, snow, storms, clouds and fog **over your wallpaper**, or **the whole
+  sky as the wallpaper**, with the sun as high as it is in that city, that day and hour, clouds that drift with the real wind, sunset colours, stars and the moon in its real phase.
+- **It lands on things**: drops splash on the dock and on the widget cards, and drip from under them. Snow settles on
+  them, follows their corners, and is shaken off by whatever takes focus. Dock and widgets have a switch each.
+- It is drawn behind Home, so nothing crosses a logo or a line of text.
+- **Your choice of 15, 30 or 60 frames**, of detail, and of what it gives up while you use the remote: Dynamic, Pause or
+  Nothing. If the TV falls behind it steps down on its own. Lightning is off unless you turn it on.
+- **Weather among the wallpapers**: its card in the gallery opens its settings.
+- **Preview** of ten conditions on your own Home. Conditions can also be chosen by hand, without a city.
+- Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0), asked for every half hour while Home is on
+  screen.
+
+### Launcher settings, in nine groups
+- Groups on the left, their rows on the right. Back returns to the group, and each remembers its row.
+- **Light, Balanced and Full** profiles, and **Reduce motion**. The animation setting of Android is respected.
+
+### Privacy
+- **Guest mode**, pause and clear for the Continue watching history, and a choice of calendars.
+- On a new install the calendar and the YouTube search start switched off. An update keeps them as they were.
+
+### Installer
+- liquidOS goes on and becomes Home first; the debloater comes last, is optional and defaults to no.
+- Permissions for the calendar, music and brightness are asked for instead of being granted without a word.
+- Undo restores the TV it is connected to, told apart by its fingerprint.
+
+### Fixes
+- Opening liquidOS from its own icon while it was already the Home could close it with an error.
+- The market card says how old its price is when there is no connection, and does not rotate while focused.
+- The Continue watching list and its pictures are read off the main thread.
+- 36 texts that were still in English are now in Spanish.
+- In Spanish, Home says "Buenas tardes" until eight, not "Buenas noches" from five.
+
+### License
+- liquidOS is closed source from 2.7 on: free to use and to customise with its settings, see [LICENSE](LICENSE). Version 2.6
+  and earlier keep the MIT License. The license texts of everything it is built on now come inside the app too.
+
+## 2026-12-25 (2.7)
+
+- **Glass app library button**: the same glass as the top buttons, and it grows with focus.
+- **Smooth over any wallpaper**: a detailed photo could halve Home's frame rate, because the whole picture was painted
+  again on every frame. It now has a layer of its own that the display hardware puts behind Home. On an onn 4K box, with
+  a photo full of stars, janky frames in the dock went from 88% to 3%.
+- **Zero blur**: the rim of the glass takes its picture from a small smooth copy instead of the full-size wallpaper, and
+  the widget row keeps its glass in one layer instead of refracting it again on every frame.
+- **Top buttons**: moving between them brightens one piece of glass in place. Before, two pieces faded over each other
+  and the old one vanished in a single frame. The focused button grows a little, and its light with it.
+- **Focus light on the tiles**: it belongs to the tile, so it grows, leans and moves with it and no longer crosses the
+  gap between two tiles.
+- README: how to update an older version from the TV with the Downloader app.
+
+## 2026-12-25 (2.6)
 
 ### Search for updates
 - **Launcher settings > Updates > Search for updates** looks at liquidOS's releases on GitHub. If there is a newer

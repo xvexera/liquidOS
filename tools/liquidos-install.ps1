@@ -1,7 +1,9 @@
 ﻿# liquidOS installer: puts the liquidOS launcher on an Android TV / Google TV over Wi-Fi in one go.
 # It sets up adb (Android platform-tools) when this PC has none, finds the TV on the network by itself (or takes
-# its IP), pairs with a code when the TV uses Wireless debugging, then removes the factory bloat from that
-# model's list, installs the launcher, grants its permissions, makes it Home and copies a theme with wallpapers.
+# its IP), pairs with a code when the TV uses Wireless debugging, then installs the launcher, gives it only the
+# permissions the owner picks, makes it Home, and offers to turn off the factory apps on that model's list and to
+# copy a theme with wallpapers. The factory apps come last and only if asked: a launcher that does not install or
+# does not become Home leaves the TV as it was.
 #
 # Opened by "liquidOS Installer.cmd" at the repo root. Menu option 2 undoes what it did on a TV.
 # LIQUIDOS_FUNCTIONS=1 only defines the functions (to try them one by one) and runs nothing.
@@ -420,28 +422,125 @@ function Backup-Tv([string]$dir) {
     Ok (T "Backup saved in backup\$(Split-Path -Leaf $dir)" "Respaldo guardado en backup\$(Split-Path -Leaf $dir)")
 }
 
+# ---- this TV, whatever its address -------------------------------------------------------------------------
+# A TV's address changes and another TV can get the old one: a backup is told by the serial number and model written
+# in it (tv.txt), and its folder by a short fingerprint of them, which stays on this PC.
+function Prop-Of([string]$props, [string]$name) {
+    if ($props -match "(?m)^\[$([regex]::Escape($name))\]: \[(.*?)\]") { return $Matches[1].Trim() }
+    return ''
+}
+function Tv-Key([string]$props) {
+    $serialNo = Prop-Of $props 'ro.serialno'
+    if (-not $serialNo) { $serialNo = Prop-Of $props 'ro.boot.serialno' }
+    if (-not $serialNo) { return '' }
+    $sha = [Security.Cryptography.SHA256]::Create()
+    $bytes = $sha.ComputeHash([Text.Encoding]::UTF8.GetBytes("$serialNo|$(Prop-Of $props 'ro.product.model')|$(Prop-Of $props 'ro.product.device')"))
+    return (($bytes[0..4] | ForEach-Object { $_.ToString('x2') }) -join '')
+}
+function Backups-Of([string]$key) {
+    if (-not $key) { return @() }
+    return @(Get-ChildItem (Join-Path $repo 'backup') -Directory -ErrorAction SilentlyContinue | Where-Object {
+            $_.Name -like 'liquidos-*' -and (Test-Path (Join-Path $_.FullName 'apps-on.txt')) -and
+            (Test-Path (Join-Path $_.FullName 'tv.txt')) -and (Tv-Key (Get-Content (Join-Path $_.FullName 'tv.txt') -Raw)) -eq $key
+        } | Sort-Object { if ($_.Name -match '(\d{8}-\d{6})$') { $Matches[1] } else { $_.Name } })
+}
+function Home-Now { return (Last (Sh 'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME')) }
+# What an installation wrote down that it turned off.
+function Recorded-Off([string]$dir) {
+    $file = Join-Path $dir 'install.txt'
+    if (-not (Test-Path $file)) { return @() }
+    return @(Get-Content $file | Where-Object { $_ -match '^disabled=([A-Za-z0-9_.]+)$' } | ForEach-Object { $_ -replace '^disabled=', '' })
+}
+
 # ---- undo --------------------------------------------------------------------------------------------------
 function Undo {
-    $ip = ($script:serial -split ':')[0]
-    $backups = @(Get-ChildItem (Join-Path $repo 'backup') -Directory -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -like "liquidos-$ip-*" -and (Test-Path (Join-Path $_.FullName 'apps-on.txt')) } | Sort-Object Name)
+    $backups = @(Backups-Of (Tv-Key (Sh 'getprop')))
     if ($backups.Count -eq 0) { Fail (T 'There is no backup of this TV on this PC.' 'No hay ningún respaldo de esta TV en esta PC.') (T 'Undo works on a TV this installer set up from this PC (folder backup).' 'Deshacer funciona en una TV que este instalador configuró desde esta PC (carpeta backup).') }
-    $dir = $backups[0].FullName
+    $at = 0
     if ($backups.Count -gt 1) {
         for ($i = 0; $i -lt $backups.Count; $i++) { Paint ("     {0})  " -f ($i + 1)) $i -NoNewline; Write-Host $backups[$i].Name -ForegroundColor White }
         $a = Ask (T 'Which backup? (Enter = 1, from before the first install)' '¿Qué respaldo? (Enter = 1, el de antes de la primera instalación)') '1'
-        if ($a -match '^\d+$' -and [int]$a -ge 1 -and [int]$a -le $backups.Count) { $dir = $backups[[int]$a - 1].FullName }
+        if ($a -match '^\d+$' -and [int]$a -ge 1 -and [int]$a -le $backups.Count) { $at = [int]$a - 1 }
     }
+    $dir = $backups[$at].FullName
     Info (T "Backup: $(Split-Path -Leaf $dir)" "Respaldo: $(Split-Path -Leaf $dir)")
     $wasOn = @(Get-Content (Join-Path $dir 'apps-on.txt') | ForEach-Object { ($_ -replace '^package:', '').Trim() } | Where-Object { $_ })
     $nowOff = @((Sh 'pm list packages -d') -split "`n" | ForEach-Object { ($_ -replace '^package:', '').Trim() } | Where-Object { $_ })
-    $back = @($nowOff | Where-Object { $wasOn -contains $_ })
+    # Only what this installer turned off, from that backup on: an app the owner turned off stays off.
+    $ours = @($backups[$at..($backups.Count - 1)] | ForEach-Object { Recorded-Off $_.FullName; $stockWas = Get-Content (Join-Path $_.FullName 'install.txt') -ErrorAction SilentlyContinue | Where-Object { $_ -match '^stock=(?!none)' }; if ($stockWas) { "$stockWas" -replace '^stock=', '' } } | Sort-Object -Unique)
+    $back = @($nowOff | Where-Object { $wasOn -contains $_ -and $ours -contains $_ })
+    $others = @($nowOff | Where-Object { $wasOn -contains $_ -and $ours -notcontains $_ })
+    if ($others.Count) { Info (T "$($others.Count) other apps were turned off by someone else since: they stay as they are." "Otras $($others.Count) apps se desactivaron después por otra vía: se quedan como están.") }
     $homeWas = Last (Get-Content (Join-Path $dir 'home.txt') -Raw)
     if (-not (Yes (T "Turn $($back.Count) apps back on and make Home open $homeWas again?" "¿Reactivar $($back.Count) apps y que Home vuelva a abrir $homeWas?"))) { return }
-    foreach ($p in $back) { Sh "pm enable --user 0 $p" | Out-Null; Ok (T "back on: $p" "reactivada: $p") }
+    foreach ($p in $back) {
+        if ((Sh "pm enable --user 0 $p") -match 'enabled') { Ok (T "back on: $p" "reactivada: $p") } else { Warn (T "could not turn on: $p" "no se pudo reactivar: $p") }
+    }
     if ($homeWas -match '^[A-Za-z0-9_.]+/[A-Za-z0-9_.$]+$') { Sh "cmd package set-home-activity --user 0 $homeWas" | Out-Null }
-    Ok ((T 'Home is now: ' 'Home ahora: ') + (Last (Sh 'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME')))
-    if ($homeWas -notlike "$pkg/*" -and (Yes (T 'Also remove the liquidOS app?' '¿Desinstalar también la app liquidOS?') $false)) { Info (Adb -s $script:serial uninstall $pkg) }
+    $now = Home-Now
+    Ok ((T 'Home is now: ' 'Home ahora: ') + $now)
+    # liquidOS goes only once another Home really answers: otherwise the TV would be left without one.
+    if ($now -like "$pkg/*" -or $now -notmatch '^[A-Za-z0-9_.]+/' -or $now -like 'android/*' -or $now -like "$setup/*") {
+        if ($homeWas -notlike "$pkg/*") { Warn (T 'The earlier Home does not answer yet, so liquidOS stays installed. Choose Home on the TV and open this again.' 'El Home anterior todavía no responde, así que liquidOS queda instalado. Elige el Home en la TV y vuelve a abrir esto.') }
+        return
+    }
+    if (Yes (T 'Also remove the liquidOS app? (its settings and your uploaded photos go with it)' '¿Desinstalar también la app liquidOS? (se borran sus ajustes y las fotos que subiste)') $false) { Info (Adb -s $script:serial uninstall $pkg) }
+}
+
+# Something failed half way: what this run turned off goes back on.
+function Revert-Run([string]$rec) {
+    $off = @(Recorded-Off (Split-Path -Parent $rec))
+    foreach ($p in $off) { Sh "pm enable --user 0 $p" | Out-Null }
+    if ($off.Count) { Info (T "Turned back on: $($off -join ', ')" "Reactivado: $($off -join ', ')") }
+}
+
+# Why Android refused the app, in plain words.
+function Install-Reason([string]$out) {
+    if ($out -match 'INSTALL_FAILED_UPDATE_INCOMPATIBLE|signatures do not match') {
+        return @((T 'The liquidOS on this TV was signed with another key.' 'El liquidOS de esta TV está firmado con otra clave.'), (T 'It has to be removed first, and its settings go with it: choose another Home on the TV, uninstall it there and open this again.' 'Hay que quitarlo antes, y con él se van sus ajustes: elige otro Home en la TV, desinstálalo ahí y vuelve a abrir esto.'))
+    }
+    if ($out -match 'INSUFFICIENT_STORAGE|not enough space') { return @((T 'The TV has no room left.' 'La TV no tiene espacio.'), (T 'Uninstall an app you do not use and open the installer again.' 'Desinstala una app que no uses y vuelve a abrir el instalador.')) }
+    if ($out -match 'VERSION_DOWNGRADE') { return @((T 'The TV already has a newer liquidOS.' 'La TV ya tiene un liquidOS más nuevo.'), (T 'Nothing to do; or download the latest installer.' 'No hay nada que hacer; o descarga el instalador más reciente.')) }
+    if ($out -match 'OLDER_SDK') { return @((T 'This TV has an Android older than 8.' 'Esta TV tiene un Android anterior a 8.'), (T 'liquidOS needs Android 8 or newer.' 'liquidOS necesita Android 8 o posterior.')) }
+    return @((T "The TV did not accept the app: $(Last $out)" "La TV no aceptó la app: $(Last $out)"), (T 'Restart the TV and open the installer again.' 'Reinicia la TV y vuelve a abrir el instalador.'))
+}
+
+# ---- permissions -------------------------------------------------------------------------------------------
+# Each one only if the owner wants what it is for; `on` asks the TV whether it really took.
+function Permissions {
+    return @(
+        @{ name = (T 'Wi-Fi name in the top bar' 'Nombre del Wi-Fi en la barra'); why = (T 'Android files it under Location; liquidOS never reads where you are.' 'Android lo agrupa en Ubicación; liquidOS nunca lee dónde estás.')
+            do = "pm grant $pkg android.permission.ACCESS_FINE_LOCATION"; on = "dumpsys package $pkg | grep 'ACCESS_FINE_LOCATION: granted=true'" },
+        @{ name = (T 'Calendar' 'Calendario'); why = (T 'Reads the calendars this TV syncs. You choose which ones in liquidOS.' 'Lee los calendarios que sincroniza esta TV. En liquidOS eliges cuáles.')
+            do = "pm grant $pkg android.permission.READ_CALENDAR"; on = "dumpsys package $pkg | grep 'READ_CALENDAR: granted=true'" },
+        @{ name = (T 'Night mode over other apps' 'Modo nocturno sobre otras apps'); why = (T 'Lets it draw a dim, warm layer over the picture.' 'Permite dibujar una capa oscura y cálida sobre la imagen.')
+            do = "appops set $pkg SYSTEM_ALERT_WINDOW allow"; on = "appops get $pkg SYSTEM_ALERT_WINDOW | grep allow" },
+        @{ name = (T 'Screensaver and night mode settings' 'Ajustes de protector y modo nocturno'); why = (T 'Change protected system settings: which screensaver, and the night colour.' 'Cambia ajustes protegidos del sistema: qué protector de pantalla y el color nocturno.')
+            do = "pm grant $pkg android.permission.WRITE_SECURE_SETTINGS"; on = "dumpsys package $pkg | grep 'WRITE_SECURE_SETTINGS: granted=true'" },
+        @{ name = (T 'Real brightness and screensaver delay' 'Brillo real y tiempo del protector'); why = (T 'Changes the TV brightness and when the screensaver starts.' 'Cambia el brillo de la TV y cuándo arranca el protector.')
+            do = "appops set $pkg WRITE_SETTINGS allow"; on = "appops get $pkg WRITE_SETTINGS | grep allow" },
+        @{ name = (T 'Now playing and Continue watching' 'Música y Seguir viendo'); why = (T 'Android calls it access to notifications; liquidOS reads what is playing, no notifications.' 'Android lo llama acceso a notificaciones; liquidOS lee lo que suena, ninguna notificación.')
+            do = "cmd notification allow_listener $pkg/$pkg.MediaListener"; on = "settings get secure enabled_notification_listeners | grep $pkg" },
+        @{ name = (T 'Updates from the TV itself' 'Actualizar desde la propia TV'); why = (T 'Lets Search for updates install a new version.' 'Permite que Buscar actualizaciones instale una versión nueva.')
+            do = "appops set $pkg REQUEST_INSTALL_PACKAGES allow"; on = "appops get $pkg REQUEST_INSTALL_PACKAGES | grep allow" }
+    )
+}
+function Grant-Extras {
+    $given = 0
+    $list = @(Permissions)
+    $missing = @($list | Where-Object { -not (Sh $_.on).Trim() })
+    if ($missing.Count -lt $list.Count) { Ok (T "$($list.Count - $missing.Count) already given on this TV: they stay" "$($list.Count - $missing.Count) ya concedidos en esta TV: se quedan") }
+    if (-not $missing.Count) { return $list.Count }
+    Info (T 'liquidOS works without any of them: dock, apps, wallpapers and settings need none.' 'liquidOS funciona sin ninguno: dock, apps, fondos y ajustes no los necesitan.')
+    $a = Ask (T 'Extras: 1) none, basic install   2) choose one by one   (Enter = 1)' 'Extras: 1) ninguno, instalación básica   2) elegir uno por uno   (Enter = 1)') '1'
+    if ($a -ne '2') { Ok (T 'Basic install' 'Instalación básica'); return $list.Count - $missing.Count }
+    foreach ($p in $missing) {
+        Info $p.why
+        if (-not (Yes "$($p.name)?" $false)) { continue }
+        Sh "$($p.do) 2>&1" | Out-Null
+        if ((Sh $p.on).Trim()) { Ok $p.name; $given++ } else { Warn (T "$($p.name): this TV does not allow it" "$($p.name): esta TV no lo permite") }
+    }
+    return $list.Count - $missing.Count + $given
 }
 
 # ---- debloater ---------------------------------------------------------------------------------------------
@@ -579,19 +678,20 @@ function Find-Stock {
     return 'none'
 }
 
-function Hand-Over([string]$stock) {
+function Hand-Over([string]$stock, [string]$rec) {
     $start = Sh "am start -W -n $pkg/.MainActivity"
     if ($start -notmatch 'Status: ok' -or $start -match '(?m)^Error') {
+        Revert-Run $rec
         Fail (T 'liquidOS did not start on the TV, so the factory Home was left as it was.' 'liquidOS no arrancó en la TV, así que el Home de fábrica quedó como estaba.') (T 'Wake the TV with its remote and open the installer again.' 'Enciende la TV con su control remoto y vuelve a abrir el instalador.')
     }
     Ok (T 'liquidOS starts' 'liquidOS arranca')
-    if ($stock -ne 'none') { Sh "pm disable-user --user 0 $stock" | Out-Null; Ok (T 'Factory Home turned off' 'Home de fábrica desactivado') }
+    if ($stock -ne 'none') { Sh "pm disable-user --user 0 $stock" | Out-Null; Add-Content $rec "disabled=$stock"; Ok (T 'Factory Home turned off' 'Home de fábrica desactivado') }
     Sh "cmd package set-home-activity --user 0 $pkg/.MainActivity" | Out-Null
     $now = Last (Sh 'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME')
     if ($now -like "$pkg/*") { Ok (T 'The Home button now opens liquidOS' 'El botón Home ahora abre liquidOS'); return }
-    # Not ours: put the stock launcher back so the TV is never left without a Home.
+    # Not ours: put everything back so the TV is never left without a Home.
+    Revert-Run $rec
     if ($stock -ne 'none') {
-        Sh "pm enable --user 0 $stock" | Out-Null
         Sh ('cmd package set-home-activity --user 0 $(cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME ' + $stock + ' | tail -n 1)') | Out-Null
     }
     Fail (T "The TV kept its own Home ($now). The factory Home is back on: nothing is broken." "La TV mantuvo su propio Home ($now). El Home de fábrica volvió a activarse: no se rompió nada.") (T 'Run the installer again. If it happens again, tell the person who gave you the installer which TV model this is.' 'Vuelve a abrir el instalador. Si pasa otra vez, dile a quien te dio el instalador qué modelo de TV es.')
@@ -680,60 +780,41 @@ if ($mode -eq '2') { Step 3 (T 'Undo' 'Deshacer') (T 'Brings back the factory ap
 $stock = Find-Stock
 $list = Find-List @($product, $device, $model)
 $plan = if ($list) { @(Plan-Debloat $list $stock) } else { @() }
+$tvKey = Tv-Key (Sh 'getprop')
 $themes = @(Get-ChildItem (Join-Path $repo 'themes') -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'config.json') })
 $theme = if ($themes.Name -contains 'mi-onn') { Join-Path $repo 'themes\mi-onn' } else { $null }
 $walls = if ($theme) { @(Theme-Walls $theme) } else { @() }
 
 # Say what is about to happen, in plain words, before touching anything.
 Write-Host ''
-$debloatLine = if (-not $list) { T 'no list for this model, nothing removed' 'no hay lista para este modelo, no se quita nada' } elseif ($plan.Count) { T "turn off $($plan.Count) factory apps (they can come back)" "desactivar $($plan.Count) apps de fábrica (se pueden reactivar)" } else { T 'nothing to remove, already clean' 'nada que quitar, ya está limpia' }
+$debloatLine = if (-not $list) { T 'no list for this model' 'no hay lista para este modelo' } elseif ($plan.Count) { T "asks at the end whether to turn off $($plan.Count) factory apps" "al final pregunta si desactivar $($plan.Count) apps de fábrica" } else { T 'nothing to remove, already clean' 'nada que quitar, ya está limpia' }
 Box (@("TV:            $model",
     '',
     (T 'liquidOS will now:' 'liquidOS va a:'),
     (T '  ► Back up the TV first (apps, Home, settings) on this PC' '  ► Primero respaldar la TV (apps, Home, ajustes) en esta PC'),
-    (T "  ► Debloater:  $debloatLine" "  ► Debloater:  $debloatLine"),
-    (T '  ► Install the liquidOS launcher and give it its permissions' '  ► Instalar el launcher liquidOS y darle sus permisos'),
+    (T '  ► Install the liquidOS launcher, with only the permissions you choose' '  ► Instalar el launcher liquidOS, solo con los permisos que elijas'),
     (T '  ► Make the Home button open liquidOS' '  ► Hacer que el botón Home abra liquidOS'),
     $(if ($stock -ne 'none' -and (Setup-On) -and (Setup-Claims-Home) -and (Wifi-Held)) { (T '  ► Ask you to re-join the Wi-Fi on the TV once (it guides you)' '  ► Pedirte una vez que reconectes el Wi-Fi en la TV (te guía paso a paso)') } else { $null }),
+    (T "  ► Debloater:  $debloatLine" "  ► Debloater:  $debloatLine"),
     $(if ($theme) { (T "  ► Copy the theme $(Split-Path -Leaf $theme) with $($walls.Count) wallpapers" "  ► Copiar el tema $(Split-Path -Leaf $theme) con $($walls.Count) fondos") } else { (T '  ► (no theme to copy)' '  ► (no hay tema para copiar)') }),
     '',
-    (T 'Nothing is deleted: option 2 of this installer puts it all back.' 'No se borra nada: la opción 2 de este instalador deja todo como estaba.')) | Where-Object { $null -ne $_ }) 0
+    (T 'Nothing is deleted: option 2 turns back on the apps and the Home this installer changes.' 'No se borra nada: la opción 2 reactiva las apps y el Home que cambie este instalador.')) | Where-Object { $null -ne $_ }) 0
 if (-not (Yes (T 'Start?' '¿Empezar?'))) { Say (T '   Nothing was changed.' '   No se cambió nada.') Gray; Bye 0 }
 
-$backupDir = Join-Path $repo ("backup\liquidos-{0}-{1}" -f ($script:serial -split ':')[0], (Get-Date -Format 'yyyyMMdd-HHmmss'))
-Step 3 (T 'Backup of the TV' 'Respaldo de la TV') (T 'Saves how the TV is now, so it can always go back (option 2).' 'Guarda cómo está la TV ahora, para poder volver atrás siempre (opción 2).')
+$backupDir = Join-Path $repo ("backup\liquidos-{0}-{1}" -f $(if ($tvKey) { $tvKey } else { 'tv' }), (Get-Date -Format 'yyyyMMdd-HHmmss'))
+Step 3 (T 'Backup of the TV' 'Respaldo de la TV') (T 'Saves how the TV is now, so option 2 can go back. It stays on this PC; it has details of your TV, so do not share it.' 'Guarda cómo está la TV ahora, para que la opción 2 pueda volver atrás. Queda en esta PC; tiene datos de tu TV, no lo compartas.')
 Backup-Tv $backupDir
 $rec = Join-Path $backupDir 'install.txt'
 Set-Content $rec @("tv=$model ($device)", "stock=$stock")
 
-Step 4 'Debloater' (T 'Turns off the ads, trackers and extras the TV came with.' 'Desactiva la publicidad, los rastreadores y los extras que trae la TV.')
-Write-Host ''
-Art $debloaterArt 4
-Write-Host ''
-if ($plan.Count) { Debloat $plan $rec; Ok (T "$($plan.Count) factory apps turned off" "$($plan.Count) apps de fábrica desactivadas") }
-elseif ($list) { Ok (T 'Nothing to remove: this TV is already clean' 'Nada que quitar: esta TV ya está limpia') }
-else { Info (T 'There is no app list for this TV model yet, so nothing was removed.' 'Todavía no hay lista de apps para este modelo de TV, así que no se quitó nada.') }
-
-Step 5 (T 'Install liquidOS' 'Instalar liquidOS') (T 'Copies the launcher app to the TV.' 'Copia la app del launcher a la TV.')
+Step 4 (T 'Install liquidOS' 'Instalar liquidOS') (T 'Copies the launcher app to the TV.' 'Copia la app del launcher a la TV.')
 Adb -s $script:serial push $apk /data/local/tmp/liquidos.apk | Out-Null
 $out = Sh 'pm install -r /data/local/tmp/liquidos.apk; rm -f /data/local/tmp/liquidos.apk'
-if ($out -notmatch 'Success') { Fail (T "The TV did not accept the app: $(Last $out)" "La TV no aceptó la app: $(Last $out)") (T 'Free some space on the TV (uninstall an app you do not use) and run the installer again.' 'Libera espacio en la TV (desinstala una app que no uses) y vuelve a abrir el instalador.') }
+if ($out -notmatch 'Success') { $why = Install-Reason $out; Fail "$($why[0]) $(T 'Nothing on the TV was changed.' 'No se cambió nada en la TV.')" $why[1] }
 Ok (T 'liquidOS installed' 'liquidOS instalado')
 
-Step 6 (T 'Permissions' 'Permisos') (T 'So the clock, calendar, night mode and music widget can work.' 'Para que funcionen el reloj, el calendario, el modo nocturno y el widget de música.')
-$perms = [ordered]@{
-    (T 'Wi-Fi name' 'Nombre del Wi-Fi')                 = "pm grant $pkg android.permission.ACCESS_FINE_LOCATION"
-    (T 'Calendar' 'Calendario')                         = "pm grant $pkg android.permission.READ_CALENDAR"
-    (T 'Night mode' 'Modo nocturno')                    = "pm grant $pkg android.permission.WRITE_SECURE_SETTINGS"
-    (T 'Night mode overlay' 'Capa del modo nocturno')   = "appops set $pkg SYSTEM_ALERT_WINDOW allow"
-    (T 'Real TV brightness' 'Brillo real de la TV')     = "appops set $pkg WRITE_SETTINGS allow"
-    (T 'Launcher updates' 'Actualizaciones de liquidOS') = "appops set $pkg REQUEST_INSTALL_PACKAGES allow"
-    (T 'Now playing widget' 'Widget de música')         = "cmd notification allow_listener $pkg/$pkg.MediaListener"
-}
-foreach ($k in $perms.Keys) {
-    $o = Sh "$($perms[$k]) 2>&1"
-    if ($o -match 'Exception|Error|Unknown') { Info (T "$k (this TV does not have it)" "$k (esta TV no lo tiene)") } else { Ok $k }
-}
+Step 5 (T 'Extras' 'Extras') (T 'Permissions for the widgets and night mode. You choose, and can change your mind later.' 'Permisos para los widgets y el modo nocturno. Tú eliges, y puedes cambiar después.')
+$granted = Grant-Extras
 $job = Start-Job -ScriptBlock { param($a, $s, $p) & $a -s $s shell "cmd package compile -m speed -f $p" } -ArgumentList $script:adb, $script:serial, $pkg
 $i = 0
 while ($job.State -eq 'Running') { Spin $i (T 'Making liquidOS open fast (up to a minute)...' 'Optimizando liquidOS para que abra rápido (hasta un minuto)...'); $i++; Start-Sleep -Milliseconds 250 }
@@ -741,9 +822,27 @@ Remove-Job $job -Force
 Write-Host "`r                                                            `r" -NoNewline
 Ok (T 'Optimized for speed' 'Optimizado para velocidad')
 
-Step 7 (T 'Make liquidOS the Home screen' 'Poner liquidOS como pantalla de inicio') (T 'The Home button on the remote will open liquidOS.' 'El botón Home del control remoto abrirá liquidOS.')
+Step 6 (T 'Make liquidOS the Home screen' 'Poner liquidOS como pantalla de inicio') (T 'The Home button on the remote will open liquidOS.' 'El botón Home del control remoto abrirá liquidOS.')
 if ($stock -ne 'none') { Free-Home $rec }
-Hand-Over $stock
+Hand-Over $stock $rec
+
+Step 7 'Debloater' (T 'Optional: turns off the ads, trackers and extras the TV came with.' 'Opcional: desactiva la publicidad, los rastreadores y los extras que trae la TV.')
+$removed = 0
+if ($plan.Count) {
+    Write-Host ''
+    Art $debloaterArt 4
+    Write-Host ''
+    foreach ($p in $plan) { Info $p }
+    if (Yes (T "Turn off these $($plan.Count) apps? (option 2 turns them back on)" "¿Desactivar estas $($plan.Count) apps? (la opción 2 las reactiva)") $false) {
+        Debloat $plan $rec
+        $removed = @(Recorded-Off $backupDir | Where-Object { $plan -contains $_ }).Count
+        Ok (T "$removed factory apps turned off" "$removed apps de fábrica desactivadas")
+        $now = Home-Now
+        if ($now -notlike "$pkg/*") { Warn (T "Home changed to $now, so everything goes back." "Home cambió a $now, así que todo vuelve atrás."); Revert-Run $rec; Fail (T 'The factory apps are on again.' 'Las apps de fábrica están activas otra vez.') (T 'Open the installer again and skip the debloater.' 'Vuelve a abrir el instalador y omite el debloater.') }
+    } else { Info (T 'Skipped: every factory app stays on.' 'Omitido: todas las apps de fábrica siguen activas.') }
+}
+elseif ($list) { Ok (T 'Nothing to remove: this TV is already clean' 'Nada que quitar: esta TV ya está limpia') }
+else { Info (T 'There is no app list for this TV model yet, so nothing was removed.' 'Todavía no hay lista de apps para este modelo de TV, así que no se quitó nada.') }
 
 Step 8 (T 'Theme and wallpapers' 'Tema y fondos') (T 'Your look: dock apps, colours and wallpapers.' 'Tu estilo: apps del dock, colores y fondos.')
 $themed = T 'skipped' 'omitido'
@@ -762,7 +861,8 @@ Write-Host ''
 Box @((T 'liquidOS is on your TV. Press Home on the remote to see it.' 'liquidOS ya está en tu TV. Pulsa Home en el control remoto para verlo.'),
     '',
     (T "TV           $model" "TV           $model"),
-    "Debloater    $(if ($plan.Count) { T "$($plan.Count) apps turned off" "$($plan.Count) apps desactivadas" } else { T 'nothing to remove' 'nada que quitar' })",
+    "Debloater    $(if ($removed) { T "$removed apps turned off" "$removed apps desactivadas" } else { T 'nothing turned off' 'nada desactivado' })",
+    (T "Extras       $granted permissions given" "Extras       $granted permisos concedidos"),
     (T "Theme        $themed" "Tema         $themed"),
     (T "Backup       backup\$(Split-Path -Leaf $backupDir)" "Respaldo     backup\$(Split-Path -Leaf $backupDir)"),
     '',
