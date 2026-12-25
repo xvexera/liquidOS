@@ -8,8 +8,8 @@ an Apple TV style home screen with frosted glass, **Continue watching**, widgets
 wallpaper collection, and removes the factory ads and trackers. Everything happens over Wi-Fi from a Windows PC: no root, no cable,
 nothing uninstalled, and every change can be undone.
 
-> The screenshots below show the launcher in Spanish; it follows the TV's system language (English, Spanish
-> and Hebrew are included).
+> The screenshots below show the launcher in Spanish; it follows the TV's system language (English and Spanish
+> are complete).
 
 <p align="center">
   <img src="docs/liquidos/home.jpg" alt="liquidOS home screen with a rotating wallpaper and the glass dock" width="800">

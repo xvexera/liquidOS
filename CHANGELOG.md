@@ -3,6 +3,11 @@
 What changed in liquidOS, newest first. For the project it grew from, see the
 [cleanyourtv releases](https://github.com/Gathin23/cleanyourtv/releases).
 
+## 2026-12-25 (2.8.1)
+
+- **Fixed**: with the TV in Hebrew, 2.8 closed as soon as it opened.
+- Hebrew is no longer included. A TV in Hebrew shows liquidOS in English.
+
 ## 2026-12-25 (2.8)
 
 ### Wallpapers, from scratch
