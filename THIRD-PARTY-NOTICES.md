@@ -38,6 +38,17 @@ license text as above.
 | [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) by Kyant | The rim refraction (`LiquidGlass.java`), and the glass drop of switches and level bars with its springs (`LiquidKnob.java`) |
 | [Glasmio](https://github.com/NEORUAA/Glasmio) by NEORUAA | The spring menus open with (`Springs.java`) |
 
+## The list of "Remove bloatware and trackers"
+
+The list inside the app was made for liquidOS out of what these projects know: which package is what,
+how many TVs run without it and what is lost with it. Names and warnings were cut down, translated and changed.
+
+| Project | License | Copyright |
+|---|---|---|
+| [cleanyourtv](https://github.com/Gathin23/cleanyourtv), its lists for 563 models | MIT, [LICENSES/cleanyourtv-MIT.txt](LICENSES/cleanyourtv-MIT.txt) | Copyright (c) 2026 Gathin |
+| [tellyscope-devices](https://github.com/man15h/tellyscope-devices), the same lists as data | MIT, same text | Copyright (c) 2026 Tellyscope contributors |
+| [TVSlim](https://github.com/jolabs40/TVSlim), its catalogue | Apache License 2.0, [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) | Copyright its authors |
+
 ## Font (SIL Open Font License 1.1)
 
 | Asset | Copyright |

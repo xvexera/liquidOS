@@ -3,6 +3,13 @@
 What changed in liquidOS, newest first. For the project it grew from, see the
 [cleanyourtv releases](https://github.com/Gathin23/cleanyourtv/releases).
 
+## 2026-12-26 (2.9.4)
+
+- **Remove bloatware and trackers**, in *About*, below *Set up this TV*, which ends by offering it: with the same QR code, the phone shows the built-in apps this TV can do without, by kind: ads and tracking, store demo, the maker's own, streaming, assistants, mirroring. Nothing is ticked beforehand and nothing is deleted: they are turned off, and the same page turns them back on, those ticked or all at once. Only apps from a checked list are offered, each with what is lost without it; what the TV needs, and the keyboard, screensaver or accessibility service in use, never appear.
+- When it is done the phone and the TV both say so, with how many apps changed, and *Exit* goes back to the TV.
+- The phone's pages have icons, the tiles of the settings: one for each step and each kind of app.
+- Fixed: leaving the set-up while the TV was paired ended it with an error; what it had done stayed done.
+
 ## 2026-12-26 (2.9.3)
 
 - **The TV sets itself up**, with no PC: the first time, liquidOS shows a QR code, and any phone, iPhone or Android, opens the steps. The TV pairs with its own wireless debugging, turns the other launchers off, makes Home open liquidOS and gives it its permissions. The steps say where the developer options are, on the TV and on the phone, both in black glass. In *About > Set up this TV* it can be done again, or undone to return to the original launcher.

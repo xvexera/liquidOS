@@ -115,6 +115,13 @@ with the widgets, in the order you choose. (Titles and pictures are blurred in t
   carries a one-time token and accepts images only.
 - **Storage** shows what the pictures take up and clears what nobody kept.
 
+### Set-up and clean-up, with no PC
+- **Set up this TV**: scan the QR code with any phone and follow the steps. Home opens liquidOS and the other launchers are
+  turned off; it can be undone.
+- **Remove bloatware and trackers**, in *About liquidOS*: with the same QR code, choose on the phone which built-in apps go
+  off, by kind, each with what is lost without it. Nothing is deleted, and the same page brings back the ones you pick.
+  Only apps from a checked list are offered, never what the TV needs.
+
 ### Performance
 - About 100 MB of RAM on Home on a 2 GB box, 0 % CPU when idle.
 - Home is not rebuilt when you come back from an app unless apps were installed or removed, so returning
