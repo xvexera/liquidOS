@@ -1,47 +1,69 @@
-# liquidOS
-
-**A Liquid Glass home screen and debloater for Android TV and Google TV**, built by Wade
-([@wade9_](https://x.com/wade9_)) on top of [cleanyourtv](https://github.com/Gathin23/cleanyourtv) by Gathin.
-
-liquidOS turns a stock Google TV box (developed and tested on an onn. 4K Streaming Box, Google TV 14) into
-an Apple TV style home screen with frosted glass, **Continue watching**, widgets, night mode and a large
-wallpaper collection, and removes the factory ads and trackers. Everything happens over Wi-Fi from a Windows PC: no root, no cable,
-nothing uninstalled, and every change can be undone.
-
-> The screenshots below show the launcher in Spanish; it follows the TV's system language (English and Spanish
-> are complete).
-
 <p align="center">
-  <img src="docs/liquidos/home.jpg" alt="liquidOS home screen with a rotating wallpaper and the glass dock" width="800">
+  <img src="docs/liquidos/header.png" alt="liquidOS. Transform your TV" width="800">
 </p>
 
-### New: Continue watching
-
 <p align="center">
-  <img src="docs/liquidos/continue-watching.jpg" alt="Continue watching cards on Liquid Glass above the dock, one focused with its X button under it" width="800">
+  <b>A Liquid Glass home screen for Android TV and Google TV.</b><br>
+  Fast. Private. No ads.
 </p>
 
-The videos you left halfway, right on Home: each one a Liquid Glass card with its picture, title and the time
-left. OK takes you back into the video, on YouTube at the exact minute you stopped. It shares one sliding row
-with the widgets, in the order you choose. (Titles and pictures are blurred in these screenshots.)
+<p align="center">
+  <a href="https://github.com/xvexera/liquidOS/releases/latest"><b>Download</b></a> ·
+  Downloader code <b>5857151</b> ·
+  <a href="CHANGELOG.md">What's new</a> ·
+  <a href="#privacy">Privacy</a>
+</p>
+
+liquidOS replaces the TV's home screen with one of frosted glass: your apps in a dock, **Continue watching**, widgets, weather,
+moving wallpapers and night mode. It sets itself up with a QR code and your phone, and turns off the built-in apps and
+trackers you do not want. No PC, no root, nothing deleted, and it can all be undone.
+
+Made by Wade ([@wade9_](https://x.com/wade9_)). Free to use, closed source. Developed and tested on an onn. 4K Streaming Box
+(Google TV 14).
+
+<p align="center">
+  <img src="docs/liquidos/home.jpg" alt="liquidOS home screen with a wallpaper and the glass dock" width="800">
+</p>
+
+> The screenshots show liquidOS in Spanish. It follows the TV's language: English and Spanish are complete. Video titles,
+> pictures and QR codes are blurred on purpose.
+
+## Install
+
+<img src="docs/liquidos/icon.png" alt="The liquidOS icon" width="110" align="right">
+
+1. On the TV, open the **Downloader** app (by AFTVnews) and enter the code **`5857151`**. It always gives the latest version. Or
+   take `liquidOS-TV.apk` from the [latest release](https://github.com/xvexera/liquidOS/releases/latest).
+2. Open liquidOS. It shows a **QR code**: scan it with any phone, iPhone or Android, on the same Wi-Fi as the TV.
+3. Follow the steps on the phone. Home then opens liquidOS, the other launchers are turned off, and it gets the permissions it needs.
+4. If you like, go on to **Remove bloatware and trackers**.
 
 | | |
 |---|---|
-| ![The widgets row with Continue watching and the market card](docs/liquidos/widgets-row.jpg) | ![The Widgets menu with Continue watching and Edit order](docs/liquidos/widgets-menu.jpg) |
-| **One row** for the widgets and Continue watching, sliding sideways when they do not fit | **Widgets menu**: switch each one on or off, and **Edit order** |
+| ![The TV beside its QR code, saying that three apps were turned off](docs/liquidos/tv-setup.jpg) | ![Three phone pages: the set-up steps, the list of apps and the notice when it is done](docs/liquidos/phone-pages.jpg) |
+| **On the TV**: a QR code, and a notice when it is done | **On the phone**: the steps, the apps you can turn off, and the end |
 
-| | |
-|---|---|
-| ![Home with the market widget](docs/liquidos/home-widgets.jpg) | ![Night mode panel](docs/liquidos/night-mode.jpg) |
-| **Widgets**: market ticker, now playing, calendar | **Night mode**: artificial dimming, warm light, real TV brightness |
-| ![Wallpaper menu](docs/liquidos/wallpaper-menu.jpg) | ![Upload a wallpaper from a phone](docs/liquidos/upload-from-phone.jpg) |
-| **Wallpapers** (the menu before 2.8, now a full-screen gallery) | **Upload from phone**: scan the QR code, pick one or several photos |
-| ![Calendar](docs/liquidos/calendar.jpg) | ![Launcher settings](docs/liquidos/settings.jpg) |
-| **Calendar** pill with the upcoming events of the TV's Google accounts | **liquidOS settings**: home, icon packs, glass, motion, system |
-| ![Liquid Glass icons](docs/liquidos/glass-icons.jpg) | |
-| **Liquid Glass icons**: each app's logo alone on frosted glass (some apps' icons may not look right yet) | |
+You can do it again, or undo it and go back to the original launcher, in *liquidOS settings > About liquidOS > Set up this TV*.
+
+### Updating
+
+- **From 2.6 on**: *liquidOS settings > About liquidOS > Search for updates*. A green arrow on Settings tells you when there is a new
+  version. From 2.9.2 or earlier this brings the new liquidOS, an app of its own: one press installs it and your settings go over.
+- **From a version before 2.6**: in Downloader enter **`5712987`** and choose Install, then **Install the new one**. Your settings go
+  over too.
+
+If Android says the app was not installed, the one you have was signed with another key: it has to be removed first, and its
+settings go with it.
 
 ## Features
+
+### Remove bloatware and trackers
+- **You choose on the phone** which built-in apps go off, by kind: ads and tracking, store demo, the maker's own, streaming,
+  assistants, mirroring and others. The recommended ones are marked, and nothing is ticked beforehand.
+- **It says what you lose** where turning an app off has a cost.
+- **Only apps from a checked list** are offered, never what the TV needs to work.
+- **Nothing is deleted**: apps are turned off, and the same page brings back the ones you pick, or all at once.
+- It does not remove the tracking that the apps you keep do inside them.
 
 ### Continue watching
 - **The videos you left halfway** in your apps, as glass cards with the picture, title, a progress bar and the
@@ -60,139 +82,107 @@ with the widgets, in the order you choose. (Titles and pictures are blurred in t
 - Google TV keeps its own list where only system apps can read it, so liquidOS keeps its own, from what plays
   on the TV, and only on the TV.
 
+<p align="center">
+  <img src="docs/liquidos/continue-watching.jpg" alt="Continue watching cards on Liquid Glass above the dock, one focused with its X button under it" width="800">
+</p>
+
 ### Home screen
-- **Liquid Glass** pills, dock and widgets: a blurred, refracting copy of the wallpaper behind every panel,
-  with an adjustable blur and a glass rim on the icons.
-- **Real-time glass (Advanced effects)**: by default the dock's refraction is worked out once and reused, with
-  a plain blur while you scroll, which keeps a small box fast. Turn on *Advanced effects* (liquidOS settings >
-  Liquid Glass and motion) and the glass is rendered again on every frame while things move, with lifted cards
-  and larger icons: it looks smoother and more alive, but it uses more GPU and memory, so it depends on the TV.
-- **Apple TV style focus**: a soft light follows the focused tile and the top buttons.
-- **Eight icon packs**, from *System* (each app's own banner) to *Glass*, *Gradient* or *OLED*, and a style of its own
-  for any app: hold OK on it.
-  All but System cut each app's logo out of its banner or icon, so a few apps can come out wrong (cropped,
-  too dark or with leftover background); switch back to System if one looks off.
-- **Top bar**: calendar, night mode, Wi-Fi (icon only, crossed out when offline) and Settings.
-- **Clock, greeting, date and app name** with their own material, font, colour, size and animation, or all in sync.
-- **Christmas mode**: lights on the dock, snow that settles, and Santa with his sleigh. Your own setup comes back when it is off.
-- **Profiles**: up to six people, each with their own wallpaper, dock, widgets and history, with an optional PIN. The apps
-  keep the account they have open.
+- **Liquid Glass** dock, buttons, widgets and menus: a blurred copy of the wallpaper that bends at the edges, with the blur and
+  the rim you choose. Without it, they all share one colour of your choice.
+- **Eight icon packs**: System, Glass, Glass with colour, Light, Gradient, Ambient, Monochrome and OLED. Hold OK on an app to give it a
+  style, logo, background and size of its own. The logos are cut out of each app's own banner or icon, so a few can come out wrong.
+- **Clock, greeting, date and app name** with their own material (glass, outline, neon, metal, gradient), font, colour, size and
+  animation, or all in sync.
+- **One mode to organise** the dock and the grid, and an app library.
+- **Christmas mode**: lights on the dock, snow that settles on things, and Santa, who shovels it away. Your wallpaper and weather
+  come back when you turn it off.
+
+| | |
+|---|---|
+| ![Christmas mode with glass icons, snow and Santa on the dock](docs/liquidos/christmas.jpg) | ![Home with digital rain, neon letters and OLED icons](docs/liquidos/home-digital-rain.jpg) |
+| **Christmas mode**, with the Glass icons | **Digital rain**, neon letters and OLED icons |
+| ![Glass icons over a mountain wallpaper](docs/liquidos/glass-icons.jpg) | ![The clock's sheet with its materials and fonts](docs/liquidos/clock-style.jpg) |
+| **Liquid Glass icons** | **The clock's style**, with a preview |
+
+### Widgets
+- **One sliding row**: the market card, now playing and Continue watching share a row that glides sideways when they do not fit.
+- **Market**: BTC, ETH, S&P 500 and more, with a 24 h line.
+- **Now playing**: the music or video playing on the TV, with its controls.
+- **Calendar**: the next events of the calendars you choose, with a reminder.
+- **Your order**, and each one on or off. A new liquidOS starts with none.
+
+| | |
+|---|---|
+| ![The widgets row with Continue watching and the market card](docs/liquidos/widgets-row.jpg) | ![The Widgets menu with Continue watching and Edit order](docs/liquidos/widgets-menu.jpg) |
+| **One row** for the widgets and Continue watching | **Widgets menu**: each one on or off, and **Edit order** |
+| ![Home with the market widget](docs/liquidos/home-widgets.jpg) | ![Calendar](docs/liquidos/calendar.jpg) |
+| **Widgets**: market ticker, now playing, calendar | **Calendar**, with the next events |
+
+### Wallpapers
+- **A full-screen gallery**: liquidOS (space, nature, abstract, retro), Explore, My photos, Favourites, colours, by time of day,
+  adaptive (follows the focused app) and OLED black.
+- **Seven moving wallpapers** drawn by liquidOS: digital rain, wave, towers of light, core, rings, aurora and arabesques, each with
+  its colour, speed and frame rate. They stop while an app is open.
+- **Preview on your own Home** before applying, then dim, blur, framing, the fade between pictures and *Keep text readable*.
+- **Explore** brings featured photographs from Wikimedia Commons, with their author and licence.
+- **Rotation** from any source or your own selection.
+- **Upload from phone**: scan the QR code and pick one or several photos. They go straight to the TV over your own network.
+
+| | |
+|---|---|
+| ![The wallpaper gallery](docs/liquidos/wallpapers.jpg) | ![The seven moving wallpapers](docs/liquidos/moving-wallpapers.jpg) |
+| **The gallery** | **Moving wallpapers** |
+| ![Upload a wallpaper from a phone](docs/liquidos/upload-from-phone.jpg) | |
+| **Upload from phone**: scan the QR code and pick your photos | |
 
 ### Weather
 - **Beside the clock**, for a city you pick by name, with the next hours and the week.
-- **As a background**, off to begin with: rain, snow, storms, clouds and fog over your wallpaper, or the whole sky, with the
-  sun, the clouds and the moon as they are in that city. Drops and snow land on the dock and the widgets.
-- **You choose** the frames (15, 30 or 60), the detail, and whether it pauses while you use the remote.
-
-### Widgets
-- **One sliding row**: the market card, now playing and Continue watching share a row that glides sideways
-  when they do not fit. Left and Right walk the whole row; Up and Down leave it.
-- **Edit order** in *Settings > Widgets*: pick a widget up with OK, move it with Up and Down, put it down with OK.
-- **Market**: BTC, ETH, S&P 500 and more, with a 24 h sparkline. The card keeps its size as it rotates
-  between assets.
-- **Now playing**: the music or video playing on the TV, with controls.
-- **Calendar** (off until you switch it on): upcoming events from the calendars you choose, with a reminder.
-- **Guest mode** hides the calendar, Continue watching and the Wi-Fi name, and writes nothing down meanwhile.
+- **Over your wallpaper**: rain, snow and storms, which land on the dock and the widgets.
+- **Or the whole sky** as the wallpaper, with the sun, the clouds and the moon as they are in that city.
 
 ### Night mode
-- **Artificial dimming** up to 100 % and **warm light** over every app.
+- **Black screen**: the picture goes black at once while the music or the sound keeps playing. Any button brings it back, except
+  volume and the media keys, which still reach the music.
+- **Artificial dimming** and **warm light** over every app.
 - **Real TV brightness** on TVs with their own panel (boxes on HDMI explain why it is not available).
 
-### Wallpapers
-- **A full-screen gallery**: liquidOS (space, nature, abstract, retro), Explore, My photos, Favourites, colours, by
-  time of day, adaptive (follows the focused app) and OLED black.
-- **Moving wallpapers** drawn by liquidOS: digital rain, wave, towers of light, core, rings, aurora and arabesques, each with
-  its colour, speed and frame rate. They ask more of the TV than a still picture, and the app says so.
-- **Preview on the real Home** before applying: OK on a picture shows it behind your own dock and widgets. From there
-  you can also customise it, mark it as a favourite or add it to the rotation.
-- **Explore** brings featured photographs from Wikimedia Commons by category, with their author and licence.
-- **Customise**: dim, blur, framing, the fade between pictures, and *Keep text readable*, which darkens only the bright
-  areas behind the clock and the dock.
-- **Rotation** from Explore, your photos, favourites, liquidOS or your own selection. In random order none comes back
-  until all have been shown, and it moves on only while Home is on screen.
-- **Upload from phone**: the TV shows a QR code; the phone opens a page served by the TV on the home network and picks
-  one or several photos (or pastes a link). They go to My photos. The page only works while the QR code is on screen,
-  carries a one-time token and accepts images only.
-- **Storage** shows what the pictures take up and clears what nobody kept.
+| | |
+|---|---|
+| ![Night mode panel with Black screen, dimming and warm light](docs/liquidos/night-mode.jpg) | ![The weather card with the next hours](docs/liquidos/weather.jpg) |
+| **Night mode**, with **Black screen** | **Weather**, with the next hours |
 
-### Set-up and clean-up, with no PC
-- **Set up this TV**: scan the QR code with any phone and follow the steps. Home opens liquidOS and the other launchers are
-  turned off; it can be undone.
-- **Remove bloatware and trackers**, in *About liquidOS*: with the same QR code, choose on the phone which built-in apps go
-  off, by kind, each with what is lost without it. Nothing is deleted, and the same page brings back the ones you pick.
-  Only apps from a checked list are offered, never what the TV needs.
+### Profiles
+- **Up to six people**, each with their own wallpaper, dock, widgets and history, and an optional PIN.
+- **Guest mode** hides the calendar, Continue watching and the Wi-Fi name, and writes nothing down meanwhile.
+- They belong to liquidOS: YouTube, Netflix and the others keep the account they have open.
 
-### Performance
-- About 100 MB of RAM on Home on a 2 GB box, 0 % CPU when idle.
-- Home is not rebuilt when you come back from an app unless apps were installed or removed, so returning
-  from YouTube takes about 120 to 150 ms.
-- Memory is let go when an app is in front (wallpaper released, garbage collected a few seconds later), and
-  rebuilding Home no longer leaks the previous copy.
-- **Glass that follows a slide for little cost**: while the widgets row slides, each card keeps its content and
-  most of its glass in a cached layer; only the wallpaper right behind it is drawn again each frame (about the
-  same frame time as the row with no glass at all).
-- **Rows fade instead of being cut**: scrolled app rows go on up to just under the widgets and fade out there.
-  Only that strip is drawn through a small offscreen layer, and only while the grid is scrolled.
+### Settings and performance
+- **Settings in black glass**, in nine groups, each with its icon, and a **light theme** if you prefer it.
+- **Motion and performance** shows the TV's memory and what each option you have on costs, with bars that follow how it is set.
+  **Light, Balanced and Full** set everything at once, and suggestions appear only when something asks a lot.
+- **Advanced effects**, off to begin with, render the glass again on every frame while things move. They look better and ask more
+  of the TV.
+- **Kept light**: memory is let go when an app is in front, and Home is not rebuilt when you come back.
 
-## liquidOS Installer
+| | |
+|---|---|
+| ![liquidOS settings, Appearance, in the dark theme](docs/liquidos/settings.jpg) | ![liquidOS settings in the light theme, with the icon packs](docs/liquidos/settings-light.jpg) |
+| **liquidOS settings**, dark | **The light theme**, with the eight icon packs |
+| ![Motion and performance](docs/liquidos/performance.jpg) | ![About liquidOS, with updates, set-up and bloatware](docs/liquidos/about.jpg) |
+| **Motion and performance** | **About liquidOS**: updates, set-up and bloatware |
 
-A one-step installer for Windows: double-click **`liquidOS Installer.cmd`** and follow the screen.
+## Requirements
 
-<p align="center">
-  <img src="docs/liquidos/installer.png" alt="liquidOS Installer in the Windows console: rainbow logo, DEBLOATER banner and the finish screen" width="560">
-</p>
-
-1. **Language**: English or Español (preselected from Windows).
-2. **Gets the PC ready**: finds ADB, or downloads Google's platform-tools by itself.
-3. **Finds the TV** on the network (or takes its address), and pairs with a code when the TV uses Wireless
-   debugging.
-4. **Shows what it will do** in plain words and asks before touching anything.
-5. **Backs the TV up** on the PC first: which apps are on and off, the Home app, the system settings, the TV
-   details, and optionally the APKs of the apps you installed.
-6. **Installs liquidOS**, then asks which optional permissions to give it (calendar, now playing, night mode, real
-   brightness). The answer is no unless you say yes.
-7. **Makes liquidOS the Home screen** safely: it first checks that liquidOS starts, and if Home does not
-   take, the factory Home is put back so the TV is never left without one. On Google TV it walks you through
-   re-joining the Wi-Fi once when the Google setup app still owns the network.
-8. **Debloater** (optional, no by default): turns off the factory ads, trackers and extras from that model's list
-   (147 models in `examples/`). Apps are disabled, never deleted. It keeps the Google setup app while it owns the
-   saved Wi-Fi network, and never touches the apps that drive the HDMI inputs.
-9. **Copies a theme** with its wallpapers.
-
-**Undo**: open the installer again and choose 2. It reads the backup and turns the factory apps and the
-factory Home back on.
-
-### Installing without a PC
-
-Open the **Downloader** app (by AFTVnews) on the TV, enter the code **`5857151`** and choose Install. The code always gives the
-latest version (`github.com/xvexera/liquidOS/releases/latest/download/liquidOS-TV.apk`). Open liquidOS and it shows a QR code
-with the rest of the steps.
-
-### Updating
-
-- **From 2.6 on**: *liquidOS settings > About liquidOS > Search for updates* downloads the new version and shows **Update**. From
-  2.9.2 or earlier that brings the new liquidOS, an app of its own: one press installs it and your settings go over.
-- **From a version before 2.6**, on the TV itself: open the **Downloader** app (by AFTVnews), enter
-  the code **`5712987`** and choose Install. The code always gives the latest version
-  (`github.com/xvexera/liquidOS/releases/latest/download/liquidOS.apk`), which installs the new liquidOS. Your settings stay. The first time, Android asks you to allow Downloader to install apps.
-
-If Android says the app was not installed, the launcher you have was signed with another key (for example, one you built
-yourself): it has to be removed first, and its settings go with it.
-
-### Requirements
-- A Windows 10 or 11 PC on the same Wi-Fi as the TV.
-- On the TV: *Settings > System > About*, press *Build* 7 times, then turn on *USB debugging* (and *Network
-  debugging* or *Wireless debugging* if your TV has it). Turn debugging off again when you are done.
-- `liquidOS-TV.apk` from the [latest release](https://github.com/xvexera/liquidOS/releases/latest), saved in the
-  `tools` folder, next to the installer script.
+- Android TV or Google TV with Android 8 or later. It has been tested most on Google TV 14.
+- For the set-up, a phone and the TV on the same Wi-Fi. The steps say how to turn on the TV's debugging, which on Android 10 or
+  earlier is called *Network* or *USB debugging*. You can turn it off again when you are done.
 
 ## Privacy
 
 **liquidOS collects nothing.** No accounts, no analytics, no ads, no crash reporting, no tracking of any kind,
-and no server of mine that your TV or PC talks to.
+and no server of mine that your TV talks to.
 
-- **Personal features ask first**: the calendar and the YouTube search are off until you switch them on, and the
-  installer grants their permissions only if you say yes.
+- **Personal features ask first**: the calendar and the YouTube search are off until you switch them on.
 - **Everything stays on the TV**: your settings, uploaded wallpapers, calendar events and the Continue watching
   list never leave it. The calendar is read on the TV only to show your next events.
 - **The only internet requests** go straight from the TV to public services, without any personal data, and
@@ -206,36 +196,34 @@ and no server of mine that your TV or PC talks to.
   - **GitHub**, to look for a new version of liquidOS and download it. It asks which version is the newest every 6 hours while
     Home is on screen (you can switch that off in *About liquidOS*), and downloads one only when you press the button.
   - **A link you paste yourself** when uploading a wallpaper from your phone.
-- **Upload from phone** works only on your home network: the TV serves the page itself, only while the QR code
-  is on screen, with a one-time code. Nothing goes through the internet.
+- **The phone pages** (set-up, bloatware and photos) are served by the TV itself on your home network, only while the QR code is
+  on screen, each with a one-time code. Nothing goes through the internet.
 - **Location permission** is only how Android lets an app read the Wi-Fi network's name for the top bar. liquidOS
   never reads where you are.
-- **The installer** runs on your PC and talks only to your TV on your network. It downloads Google's ADB tools
-  from Google if they are missing. Backups are saved in a folder on your PC and are never uploaded.
-  They list your apps and settings: do not share the `backup` folder.
-- **The debloater** turns off the TV's factory trackers and ads: it shares less with the TV maker, not more.
 
-## Changelog
+## The Windows installer is retired
 
-What changed in each version: [CHANGELOG.md](CHANGELOG.md).
+liquidOS now does by itself, from the TV and a phone, what the installer for Windows did. If you used it and need its *Undo*, it is
+still in the [files of version 2.9.4](https://github.com/xvexera/liquidOS/tree/v2.9.4), with its instructions.
+
+## License
+
+liquidOS is free to use and to customise with its own settings. It is **not open source**, and this page holds no code: from
+version 2.7 on, publishing modified versions, selling it or uploading it elsewhere needs the author's written permission. See
+[LICENSE](LICENSE). Version 2.6 and earlier were published under the MIT License and keep it.
+
+The projects, libraries and font inside the app keep their own licenses (MIT, Apache 2.0 and SIL OFL 1.1), listed in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Credits
 
 - **liquidOS**: crafted with great attention to detail by **Wade** ([@wade9_](https://x.com/wade9_)).
-- **Based on [cleanyourtv](https://github.com/Gathin23/cleanyourtv)** by **Gathin** (MIT license, see
-  [its text](LICENSES/cleanyourtv-MIT.txt)): the launcher it grew from, the debloat lists and the safety rules for
-  Google TV.
-- Wallpapers: NASA, ESA, CSA, STScI (Hubble and Webb images) and Wikimedia Commons photographers, credited on
-  screen.
-
-## License
-
-liquidOS is free to use and to customise with its own settings and themes. It is **not open source**: from version 2.7
-on, publishing modified versions, selling it or uploading it elsewhere needs the author's written permission. See
-[LICENSE](LICENSE). Version 2.6 and earlier were published under the MIT License and keep it.
-
-cleanyourtv, the libraries and the font inside the app keep their own licenses (MIT, Apache 2.0 and SIL OFL 1.1), listed
-in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+- **[cleanyourtv](https://github.com/Gathin23/cleanyourtv)** by **Gathin** (MIT license, [its text](LICENSES/cleanyourtv-MIT.txt)): the
+  open source launcher liquidOS grew from.
+- **The list of apps that can be turned off** was made out of what cleanyourtv,
+  [tellyscope-devices](https://github.com/man15h/tellyscope-devices) and [TVSlim](https://github.com/jolabs40/TVSlim) know.
+- **Wallpapers**: NASA, ESA, CSA, STScI (Hubble and Webb images) and Wikimedia Commons photographers, credited on screen.
+- **Weather**: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
 
 **Not affiliated** with Apple, Google, Samsung, Walmart (onn.) or X Corp. "Liquid Glass", "Apple TV", "Google
 TV", "Android TV", "onn." and the other names and logos shown belong to their owners and are used only to
@@ -252,12 +240,3 @@ Everything here is free. Want to say thanks? 😊
 ```
 
 > ⚠ Send on **BEP20 (BSC)** only. This address does not take Bitcoin sent on the Bitcoin network.
-
----
-
-
-## About cleanyourtv
-
-liquidOS stands on [cleanyourtv](https://github.com/Gathin23/cleanyourtv) by Gathin: the original open source project that
-strips the bloatware from Android TV and Google TV over Wi-Fi and replaces the stock home screen, with debloat lists for
-147 TV models. Its tools, its documentation and its own launcher are there.

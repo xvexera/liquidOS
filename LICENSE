@@ -1,12 +1,13 @@
 liquidOS License
 Copyright (c) 2026 Wade (liquidOS). All rights reserved.
 
-This license covers liquidOS from version 2.7 on: the app (liquidOS.apk), its installer, its texts and its images.
+This license covers liquidOS from version 2.7 on: the app (liquidOS-TV.apk and liquidOS.apk), the Windows
+installer that came with it up to 2.9.4, its texts and its images.
 Version 2.6 and earlier were published under the MIT License and keep it.
 
 You may, free of charge:
   1. Install and use liquidOS on your own devices, as many as you like.
-  2. Customise it with what it offers: its settings, icon packs, wallpapers, weather and theme files (config.json).
+  2. Customise it with what it offers: its settings, icon packs, wallpapers and weather.
   3. Share a link to this page or to its releases, and show liquidOS in pictures, videos and reviews.
 
 Without written permission from the author you may not:
@@ -19,8 +20,8 @@ Without written permission from the author you may not:
 Work by other people
   liquidOS contains work by others, which stays under its own license. Nothing here limits the rights those licenses
   give you over their work:
-  - cleanyourtv by Gathin and its contributors (MIT): LICENSES/cleanyourtv-MIT.txt. The debloat lists in examples/
-    come from it.
+  - cleanyourtv by Gathin and its contributors (MIT): LICENSES/cleanyourtv-MIT.txt. The app grew from it, and
+    its debloat lists are part of what the app knows.
   - Libraries and adapted code (Apache License 2.0): LICENSES/Apache-2.0.txt
   - The Outfit typeface (SIL Open Font License 1.1): LICENSES/Outfit-OFL.txt
   The full list is in THIRD-PARTY-NOTICES.md.

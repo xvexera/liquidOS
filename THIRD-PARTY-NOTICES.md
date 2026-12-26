@@ -8,7 +8,7 @@ liquidOS itself has its own license, see [LICENSE](LICENSE).
 ## cleanyourtv (MIT License)
 
 The launcher grew from [cleanyourtv](https://github.com/Gathin23/cleanyourtv), Copyright (c) 2026 Gathin (cleanyourtv)
-and its contributors, and the debloat lists in `examples/` come from it. Full text:
+and its contributors, and so did the debloat lists published here up to 2.9.4. Full text:
 [LICENSES/cleanyourtv-MIT.txt](LICENSES/cleanyourtv-MIT.txt).
 
 ## Libraries (Apache License 2.0)
