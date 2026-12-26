@@ -3,6 +3,23 @@
 What changed in liquidOS, newest first. For the project it grew from, see the
 [cleanyourtv releases](https://github.com/Gathin23/cleanyourtv/releases).
 
+## 2026-12-26 (2.9.2)
+
+- The settings are black, in dark grey cards with a thin rim of glass; the light follows the focus.
+- **Light theme for the settings**, in *Appearance > Settings theme*: white cards on pearl grey and blue round what has the
+  focus; the icons turn white too, their colours deep enough to be seen on it. Home and its menus stay as they are. In
+  the dark one the second lines are easier to read.
+- Questions, the PIN and a wallpaper's own bar and options are the same black glass; what opens from Home's buttons follows
+  Liquid Glass, or the colour chosen without it. Questions and panels come up from the bottom.
+- One kind of button and of switch everywhere, and short messages drop from the top.
+- No more grey rectangles behind the focused thumbnail, menu or glass button.
+- **Motion and performance**: *What costs the most* shows only what is on, and its bars follow how each thing is set: a moving
+  wallpaper at 15 fps hardly counts, at 60 it does; weather over your wallpaper costs less than the whole sky. The frames
+  are changed right there. Suggestions appear only when something really asks a lot.
+- **Settings icons** in colour, with the drawings of Liquid Search on the same square tiles.
+- Fixed: the calendar showed events of past days as today's after the TV woke up or while its clock was not set yet.
+- **Sliders** as in Liquid Search: a thin line in the colour of its icon and a capsule that turns into glass as it moves.
+
 ## 2026-12-26 (2.9.1)
 
 - **Weather over the wallpaper** is now in *Wallpaper > Customise*, with a way to its settings, and a tick beside *Apply* when
