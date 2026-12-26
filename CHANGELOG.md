@@ -3,6 +3,18 @@
 What changed in liquidOS, newest first. For the project it grew from, see the
 [cleanyourtv releases](https://github.com/Gathin23/cleanyourtv/releases).
 
+## 2026-12-26 (2.9.1)
+
+- **Weather over the wallpaper** is now in *Wallpaper > Customise*, with a way to its settings, and a tick beside *Apply* when
+  you try another wallpaper. It is seen as you turn it on, and stays on when the wallpaper changes.
+- Over a wallpaper only **rain, snow and storms** are shown now. Clouds and fog dulled the picture; on a dry day nothing runs,
+  so the TV has less to do. The whole sky keeps everything.
+- The weather asks for **your city** before it can be turned on, wherever you turn it on. Removing the city turns it off.
+- **Less memory** while you go through the settings and the wallpapers: what each page leaves behind is cleared as soon as
+  you stop, not only back on Home.
+- Fixed: settings opened on *Home and apps* even when asked for another section, from the Weather card or the green arrow.
+- Fixed: the menu behind got squashed while the keyboard was open.
+
 ## 2026-12-26 (2.9)
 
 ### Moving wallpapers
