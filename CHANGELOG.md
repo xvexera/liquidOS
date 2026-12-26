@@ -15,7 +15,7 @@ What changed in liquidOS, newest first. For the project it grew from, see the
 - *Clock and date* and *Name of the selected app* are a short list now: each row says what is chosen and opens its own choices, with the preview always in sight.
 - The name of the selected app can be hidden, set to the left, the centre or the right, and has three sizes; its usual one is slightly smaller.
 - The greeting can be hidden, or go without your name. The date is larger, and short by default beside the weather.
-- *Sync style* asks which style to keep, and both pages have *Restore the design*.
+- *Sync style* asks which style to keep, the clock's or the app name's, drawing both and showing the result as you move. Both pages have *Restore the design*.
 - Choosing works the same everywhere: moving onto an option shows it, OK takes it and *Back* leaves things as they were, also in the rows with arrows. Options are fewer to a line and larger, to read from the sofa.
 - The icon packs are seen on some of the TV's own apps before choosing one, and a wallpaper collection opens on the one in use.
 - The animations of the clock and of the app name are much shorter. While an arrow is held names go by as they are, and the one it stops at comes in with its animation.
@@ -26,6 +26,7 @@ What changed in liquidOS, newest first. For the project it grew from, see the
 - On a new installation, four short tips on Home, one at a time and never about what you have found already. *Show the tips again* is in *System and recovery*.
 - *Remove bloatware* is now *Turn off bloatware*, which is what it does: nothing is deleted.
 - Screen readers say the name of each app, the state of each switch, the level of each bar and which option is in use. The explanations under the settings are larger.
+- *Explore* in the wallpapers opens on *All*, with some of every category; Christmas comes after it in season. Its category buttons are no longer cut at the bottom.
 - Some texts were corrected.
 
 ## 2026-12-26 (2.9.4)
