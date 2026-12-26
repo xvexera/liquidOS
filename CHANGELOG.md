@@ -3,6 +3,42 @@
 What changed in liquidOS, newest first. For the project it grew from, see the
 [cleanyourtv releases](https://github.com/Gathin23/cleanyourtv/releases).
 
+## 2026-12-26 (2.9)
+
+### Moving wallpapers
+- **Seven of them, drawn by liquidOS**: Digital rain, Wave, Towers of light, Core, Rings, Aurora and Arabesques. Each has its
+  colour, brightness, amount, speed, frame rate and an off switch. They stop while an app is open.
+- They keep moving while you use the remote, and at 30 fps, as they come, Home stays smooth over them.
+
+### Clock, greeting and app name
+- **Materials** (glass, outline, neon, metal, gradient), nine fonts with two dot-matrix ones among them, soft and vivid colours, sizes
+  and seven animations.
+- **Sync style** gives them all the same look, and the app's name can still take each app's colour.
+
+### Christmas mode
+- Lights on the dock, snow that settles on the dock, the widgets and the buttons, and Santa, who comes in his sleigh and
+  shovels the snow away. Your wallpaper and weather come back when you turn it off.
+
+### Icons and glass
+- **Glass icons**: each app's logo in white on glass, and logos are cut out better. *Liquid Dark* is gone and *Liquid Light* is
+  now *Light*.
+- Without Liquid Glass, the dock, buttons, widgets and menus share one colour you choose.
+
+### Weather
+- The whole sky is much lighter on the TV. Rain falls slower, and it no longer changes its frame rate by itself.
+- *While you use the remote* is now simply always on, or pause.
+
+### Settings
+- They are called **liquidOS settings**, every row has its icon, and the menu fits whole on the screen.
+- **Motion and performance** shows the TV's memory, what each option costs and what to turn down first.
+- **New versions**: liquidOS looks for one every 6 hours and shows a green arrow on Settings. It downloads nothing until you
+  press the button, and you can switch it off in *About liquidOS*.
+- 24 more categories in Explore.
+
+### Fixed
+- Going down from the dock no longer jumps.
+- A crash when Home was rebuilt, and memory that piled up after changing settings.
+
 ## 2026-12-25 (2.8.1)
 
 - **Fixed**: with the TV in Hebrew, 2.8 closed as soon as it opened.
