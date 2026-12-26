@@ -162,11 +162,17 @@ A one-step installer for Windows: double-click **`liquidOS Installer.cmd`** and 
 **Undo**: open the installer again and choose 2. It reads the backup and turns the factory apps and the
 factory Home back on.
 
+### Installing without a PC
+
+Open the **Downloader** app (by AFTVnews) on the TV, enter the code **`5857151`** and choose Install. The code always gives the
+latest version (`github.com/xvexera/liquidOS/releases/latest/download/liquidOS-TV.apk`). Open liquidOS and it shows a QR code
+with the rest of the steps.
+
 ### Updating
 
 - **From 2.6 on**: *liquidOS settings > About liquidOS > Search for updates* downloads the new version and shows **Update**. From
   2.9.2 or earlier that brings the new liquidOS, an app of its own: one press installs it and your settings go over.
-- **From an older version**, on the TV itself: open the **Downloader** app (by AFTVnews), enter
+- **From a version before 2.6**, on the TV itself: open the **Downloader** app (by AFTVnews), enter
   the code **`5712987`** and choose Install. The code always gives the latest version
   (`github.com/xvexera/liquidOS/releases/latest/download/liquidOS.apk`), which installs the new liquidOS. Your settings stay. The first time, Android asks you to allow Downloader to install apps.
 
