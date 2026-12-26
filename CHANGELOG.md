@@ -3,6 +3,16 @@
 What changed in liquidOS, newest first. For the project it grew from, see the
 [cleanyourtv releases](https://github.com/Gathin23/cleanyourtv/releases).
 
+## 2026-12-26 (2.9.3)
+
+- **The TV sets itself up**, with no PC: the first time, liquidOS shows a QR code, and any phone, iPhone or Android, opens the steps. The TV pairs with its own wireless debugging, turns the other launchers off, makes Home open liquidOS and gives it its permissions. The steps say where the developer options are, on the TV and on the phone, both in black glass. In *About > Set up this TV* it can be done again, or undone to return to the original launcher.
+- liquidOS has **a package name of its own**, `com.liquidos.launcher`, so Android takes it for another app. From 2.9.2, *Search for updates* as always: the last version under the old name comes first, installs the new one with one press, and the settings, profiles and wallpapers go over by themselves. The set-up then removes the old one.
+- *About* has what liquidOS does not do: no ads, no trackers, no account needed.
+- A new liquidOS starts with **no widgets**: they are switched on in *Widgets*. Where it was already installed they stay as they were.
+- In Android's own lists the app is called liquidOS, not Home.
+- A new **icon and banner**: a TV of liquid glass, in the family of Liquid Search. The banner is in *About*, and the logo, in white, takes the place of the house beside *liquidOS settings*.
+- **Sync style** no longer ties the animations: with it on, both sheets show the clock's and the app name's, each its own.
+
 ## 2026-12-26 (2.9.2)
 
 - The settings are black, in dark grey cards with a thin rim of glass; the light follows the focus.

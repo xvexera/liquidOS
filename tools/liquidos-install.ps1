@@ -13,7 +13,9 @@
 $ErrorActionPreference = 'Continue'
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch { }
 $repo = Split-Path -Parent $PSScriptRoot
-$pkg = 'com.gathin.tvhome'
+$pkg = 'com.liquidos.launcher'
+# The name liquidOS had until 2.9.2: for Android it is another app, and this one takes its place.
+$oldPkg = 'com.gathin.tvhome'
 $knownStock = @('com.google.android.tvlauncher', 'com.google.android.apps.tv.launcherx',
     'com.google.android.leanbacklauncher', 'com.mitv.tvhome')
 $setup = 'com.google.android.tungsten.setupwraith'
@@ -565,7 +567,7 @@ function Plan-Debloat([string]$list, [string]$homePkg) {
         return @()
     }
     # Home and the stock launchers are handed over later, with a way back if the new Home does not take.
-    $pkgs = @($pkgs | Where-Object { $_ -ne $homePkg -and $knownStock -notcontains $_ -and $_ -ne $pkg })
+    $pkgs = @($pkgs | Where-Object { $_ -ne $homePkg -and $knownStock -notcontains $_ -and $_ -ne $pkg -and $_ -ne $oldPkg })
     # The Wi-Fi network saved in the first-run wizard belongs to setupwraith, and Android deletes it when
     # setupwraith is disabled: the TV would drop off Wi-Fi (and the installer with it).
     if ($pkgs -contains $setup -and (Setup-On)) {
@@ -670,7 +672,7 @@ function Free-Home([string]$rec) {
 function Find-Stock {
     $homePkg = (Last (Sh 'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME')) -split '/' | Select-Object -First 1
     if ($knownStock -contains $homePkg) { return $homePkg }
-    if ($homePkg -eq $pkg) { return 'none' }
+    if ($homePkg -eq $pkg -or $homePkg -eq $oldPkg) { return 'none' }
     $claims = (Sh 'cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME') -split "`n" |
         ForEach-Object { ($_.Trim() -split '/')[0] } | Sort-Object -Unique
     $found = @($knownStock | Where-Object { $claims -contains $_ })
@@ -679,7 +681,7 @@ function Find-Stock {
 }
 
 function Hand-Over([string]$stock, [string]$rec) {
-    $start = Sh "am start -W -n $pkg/.MainActivity"
+    $start = Sh "am start -W -n $pkg/.MainActivity --ez no_setup true"
     if ($start -notmatch 'Status: ok' -or $start -match '(?m)^Error') {
         Revert-Run $rec
         Fail (T 'liquidOS did not start on the TV, so the factory Home was left as it was.' 'liquidOS no arrancó en la TV, así que el Home de fábrica quedó como estaba.') (T 'Wake the TV with its remote and open the installer again.' 'Enciende la TV con su control remoto y vuelve a abrir el instalador.')
@@ -730,7 +732,7 @@ function Push-Theme([string]$theme) {
     if ($walls.Count) { Ok (T "$($walls.Count) wallpapers" "$($walls.Count) fondos") }
     $rev = [guid]::NewGuid().ToString('N')
     Sh "printf '%s' $rev > $themeTmp-theme_revision; cp $themeTmp-theme_revision $themeDir/theme_revision 2>/dev/null || content write --uri $themeUri/theme_revision < $themeTmp-theme_revision; rm -f $themeTmp-theme_revision" | Out-Null
-    Sh "am force-stop $pkg; am start -n $pkg/.MainActivity" | Out-Null
+    Sh "am force-stop $pkg; am start -n $pkg/.MainActivity --ez no_setup true" | Out-Null
     Ok (T "Theme $(Split-Path -Leaf $theme) applied" "Tema $(Split-Path -Leaf $theme) aplicado")
 }
 
@@ -762,9 +764,9 @@ if ($script:adb) {
     Ok (T 'ADB installed' 'ADB instalado')
 }
 Adb start-server | Out-Null
-$apk = @((Join-Path $PSScriptRoot 'liquidOS.apk'), (Join-Path $PSScriptRoot 'TVHome.apk')) | Where-Object { Test-Path $_ } | Select-Object -First 1
+$apk = @((Join-Path $PSScriptRoot 'liquidOS-TV.apk')) | Where-Object { Test-Path $_ } | Select-Object -First 1
 if ($mode -eq '1') {
-    if (-not $apk) { Fail (T 'The liquidOS app (APK) is missing.' 'Falta la app liquidOS (APK).') (T 'Download liquidOS.apk from github.com/xvexera/liquidOS/releases/latest and put it in the tools folder.' 'Descarga liquidOS.apk de github.com/xvexera/liquidOS/releases/latest y ponla en la carpeta tools.') }
+    if (-not $apk) { Fail (T 'The liquidOS app (APK) is missing.' 'Falta la app liquidOS (APK).') (T 'Download liquidOS-TV.apk from github.com/xvexera/liquidOS/releases/latest and put it in the tools folder.' 'Descarga liquidOS-TV.apk de github.com/xvexera/liquidOS/releases/latest y ponla en la carpeta tools.') }
     Ok ((T 'liquidOS app found ({0:N0} KB)' 'App liquidOS encontrada ({0:N0} KB)') -f ((Get-Item $apk).Length / 1KB))
 }
 
@@ -812,6 +814,7 @@ Adb -s $script:serial push $apk /data/local/tmp/liquidos.apk | Out-Null
 $out = Sh 'pm install -r /data/local/tmp/liquidos.apk; rm -f /data/local/tmp/liquidos.apk'
 if ($out -notmatch 'Success') { $why = Install-Reason $out; Fail "$($why[0]) $(T 'Nothing on the TV was changed.' 'No se cambió nada en la TV.')" $why[1] }
 Ok (T 'liquidOS installed' 'liquidOS instalado')
+$hadOld = [bool](Sh "pm path $oldPkg").Trim()
 
 Step 5 (T 'Extras' 'Extras') (T 'Permissions for the widgets and night mode. You choose, and can change your mind later.' 'Permisos para los widgets y el modo nocturno. Tú eliges, y puedes cambiar después.')
 $granted = Grant-Extras
@@ -825,6 +828,10 @@ Ok (T 'Optimized for speed' 'Optimizado para velocidad')
 Step 6 (T 'Make liquidOS the Home screen' 'Poner liquidOS como pantalla de inicio') (T 'The Home button on the remote will open liquidOS.' 'El botón Home del control remoto abrirá liquidOS.')
 if ($stock -ne 'none') { Free-Home $rec }
 Hand-Over $stock $rec
+if ($hadOld -and (Yes (T 'Remove the earlier liquidOS from the TV? (its settings go with it)' '¿Quitar el liquidOS anterior de la TV? (se borran sus ajustes)'))) {
+    if ((Adb -s $script:serial uninstall $oldPkg) -match 'Success' -and (Home-Now) -like "$pkg/*") { Ok (T 'The earlier liquidOS was removed' 'Se quitó el liquidOS anterior') }
+    else { Warn (T 'It could not be removed: uninstall it in the TV settings.' 'No se pudo quitar: desinstálalo en los ajustes de la TV.') }
+}
 
 Step 7 'Debloater' (T 'Optional: turns off the ads, trackers and extras the TV came with.' 'Opcional: desactiva la publicidad, los rastreadores y los extras que trae la TV.')
 $removed = 0

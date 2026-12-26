@@ -1,6 +1,6 @@
 # Third-party notices
 
-The liquidOS launcher app (`liquidOS.apk`) bundles the libraries and assets below. Each
+The liquidOS launcher app (`liquidOS-TV.apk`, and `liquidOS.apk` up to 2.9.2) bundles the libraries and assets below. Each
 keeps its own license; this file and the license texts it points to travel with every copy of the app.
 
 liquidOS itself has its own license, see [LICENSE](LICENSE).

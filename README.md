@@ -157,10 +157,11 @@ factory Home back on.
 
 ### Updating
 
-- **From 2.6 on**: *liquidOS settings > About liquidOS > Search for updates* downloads the new version and shows **Update**.
+- **From 2.6 on**: *liquidOS settings > About liquidOS > Search for updates* downloads the new version and shows **Update**. From
+  2.9.2 or earlier that brings the new liquidOS, an app of its own: one press installs it and your settings go over.
 - **From an older version**, on the TV itself: open the **Downloader** app (by AFTVnews), enter
   the code **`5712987`** and choose Install. The code always gives the latest version
-  (`github.com/xvexera/liquidOS/releases/latest/download/liquidOS.apk`). Your settings stay. The first time, Android asks you to allow Downloader to install apps.
+  (`github.com/xvexera/liquidOS/releases/latest/download/liquidOS.apk`), which installs the new liquidOS. Your settings stay. The first time, Android asks you to allow Downloader to install apps.
 
 If Android says the app was not installed, the launcher you have was signed with another key (for example, one you built
 yourself): it has to be removed first, and its settings go with it.
@@ -169,7 +170,7 @@ yourself): it has to be removed first, and its settings go with it.
 - A Windows 10 or 11 PC on the same Wi-Fi as the TV.
 - On the TV: *Settings > System > About*, press *Build* 7 times, then turn on *USB debugging* (and *Network
   debugging* or *Wireless debugging* if your TV has it). Turn debugging off again when you are done.
-- `liquidOS.apk` from the [latest release](https://github.com/xvexera/liquidOS/releases/latest), saved in the
+- `liquidOS-TV.apk` from the [latest release](https://github.com/xvexera/liquidOS/releases/latest), saved in the
   `tools` folder, next to the installer script.
 
 ## Privacy
