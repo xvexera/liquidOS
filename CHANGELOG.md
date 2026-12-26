@@ -3,6 +3,31 @@
 What changed in liquidOS, newest first. For the project it grew from, see the
 [cleanyourtv releases](https://github.com/Gathin23/cleanyourtv/releases).
 
+## 2026-12-26 (2.9.5)
+
+- Fixed: after *Update* the TV could show another app that was open behind, such as Downloader. liquidOS now comes back by itself and says which version it is.
+- The menu of the Settings button starts with *liquidOS settings*; the TV's own settings are at its end.
+- **Sync style** no longer loses the other style: turn it off and the clock or the app name gets back the one it had.
+- Fixed: the calendar switched on from the Widgets menu did not ask for its permission, so it was on and nowhere to be seen.
+- *Now playing* and *Continue watching* say what is missing when the TV was never set up.
+- Fixed: *Reduce motion* did not reach the settings themselves until you went back to Home.
+- The settings go back to the row you left even when others appeared above it, and the clock's preview greets by name.
+- *Clock and date* and *Name of the selected app* are a short list now: each row says what is chosen and opens its own choices, with the preview always in sight.
+- The name of the selected app can be hidden, set to the left, the centre or the right, and has three sizes; its usual one is slightly smaller.
+- The greeting can be hidden, or go without your name. The date is larger, and short by default beside the weather.
+- *Sync style* asks which style to keep, and both pages have *Restore the design*.
+- Choosing works the same everywhere: moving onto an option shows it, OK takes it and *Back* leaves things as they were, also in the rows with arrows. Options are fewer to a line and larger, to read from the sofa.
+- The icon packs are seen on some of the TV's own apps before choosing one, and a wallpaper collection opens on the one in use.
+- The animations of the clock and of the app name are much shorter. While an arrow is held names go by as they are, and the one it stops at comes in with its animation.
+- liquidOS settings in eight groups instead of nine: *Profiles and privacy* are one, and *System and recovery* has *Set up this TV* and *Turn off bloatware and trackers*. Christmas is under *Seasons*, and the finer weather settings under *Advanced options*.
+- With more than one profile, the settings say which are yours and which are for the whole TV.
+- The Settings menu on Home starts with liquidOS, leaves the TV's settings under a line, and shows the update only when there is one.
+- The remote's settings button, where the TV hands it to liquidOS, opens a small panel with display, network and apps.
+- On a new installation, four short tips on Home, one at a time and never about what you have found already. *Show the tips again* is in *System and recovery*.
+- *Remove bloatware* is now *Turn off bloatware*, which is what it does: nothing is deleted.
+- Screen readers say the name of each app, the state of each switch, the level of each bar and which option is in use. The explanations under the settings are larger.
+- Some texts were corrected.
+
 ## 2026-12-26 (2.9.4)
 
 - **Remove bloatware and trackers**, in *About*, below *Set up this TV*, which ends by offering it: with the same QR code, the phone shows the built-in apps this TV can do without, by kind: ads and tracking, store demo, the maker's own, streaming, assistants, mirroring. Nothing is ticked beforehand and nothing is deleted: they are turned off, and the same page turns them back on, those ticked or all at once. Only apps from a checked list are offered, each with what is lost without it; what the TV needs, and the keyboard, screensaver or accessibility service in use, never appear.

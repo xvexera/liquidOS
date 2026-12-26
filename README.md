@@ -36,14 +36,14 @@ Made by Wade ([@wade9_](https://x.com/wade9_)). Free to use, closed source. Deve
    take `liquidOS-TV.apk` from the [latest release](https://github.com/xvexera/liquidOS/releases/latest).
 2. Open liquidOS. It shows a **QR code**: scan it with any phone, iPhone or Android, on the same Wi-Fi as the TV.
 3. Follow the steps on the phone. Home then opens liquidOS, the other launchers are turned off, and it gets the permissions it needs.
-4. If you like, go on to **Remove bloatware and trackers**.
+4. If you like, go on to **Turn off bloatware and trackers**.
 
 | | |
 |---|---|
 | ![The TV beside its QR code, saying that three apps were turned off](docs/liquidos/tv-setup.jpg) | ![Three phone pages: the set-up steps, the list of apps and the notice when it is done](docs/liquidos/phone-pages.jpg) |
 | **On the TV**: a QR code, and a notice when it is done | **On the phone**: the steps, the apps you can turn off, and the end |
 
-You can do it again, or undo it and go back to the original launcher, in *liquidOS settings > About liquidOS > Set up this TV*.
+You can do it again, or undo it and go back to the original launcher, in *liquidOS settings > System and recovery > Set up this TV*.
 
 ### Updating
 
@@ -57,7 +57,7 @@ settings go with it.
 
 ## Features
 
-### Remove bloatware and trackers
+### Turn off bloatware and trackers
 - **You choose on the phone** which built-in apps go off, by kind: ads and tracking, store demo, the maker's own, streaming,
   assistants, mirroring and others. The recommended ones are marked, and nothing is ticked beforehand.
 - **It says what you lose** where turning an app off has a cost.
@@ -157,7 +157,9 @@ settings go with it.
 - They belong to liquidOS: YouTube, Netflix and the others keep the account they have open.
 
 ### Settings and performance
-- **Settings in black glass**, in nine groups, each with its icon, and a **light theme** if you prefer it.
+- **Settings in black glass**, in eight groups, each with its icon, and a **light theme** if you prefer it.
+- **See it before you choose it**: moving onto a style, an icon pack or a wallpaper shows it, OK takes it and Back leaves things as they were.
+- **Tips for the first days**, a few and one at a time, and names and states for screen readers.
 - **Motion and performance** shows the TV's memory and what each option you have on costs, with bars that follow how it is set.
   **Light, Balanced and Full** set everything at once, and suggestions appear only when something asks a lot.
 - **Advanced effects**, off to begin with, render the glass again on every frame while things move. They look better and ask more
@@ -168,8 +170,8 @@ settings go with it.
 |---|---|
 | ![liquidOS settings, Appearance, in the dark theme](docs/liquidos/settings.jpg) | ![liquidOS settings in the light theme, with the icon packs](docs/liquidos/settings-light.jpg) |
 | **liquidOS settings**, dark | **The light theme**, with the eight icon packs |
-| ![Motion and performance](docs/liquidos/performance.jpg) | ![About liquidOS, with updates, set-up and bloatware](docs/liquidos/about.jpg) |
-| **Motion and performance** | **About liquidOS**: updates, set-up and bloatware |
+| ![Motion and performance](docs/liquidos/performance.jpg) | ![System and recovery, with the set-up, bloatware and the screensaver](docs/liquidos/system.jpg) |
+| **Motion and performance** | **System and recovery**: set-up, bloatware and screensaver |
 
 ## Requirements
 
