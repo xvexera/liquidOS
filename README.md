@@ -47,10 +47,9 @@ You can do it again, or undo it and go back to the original launcher, in *liquid
 
 ### Updating
 
-- **From 2.6 on**: *liquidOS settings > About liquidOS > Search for updates*. A green arrow on Settings tells you when there is a new
-  version. From 2.9.2 or earlier this brings the new liquidOS, an app of its own: one press installs it and your settings go over.
-- **From a version before 2.6**: in Downloader enter **`5712987`** and choose Install, then **Install the new one**. Your settings go
-  over too.
+- **From 2.9.3 on**: *liquidOS settings > About liquidOS > Search for updates*. A green arrow on Settings tells you when there is a new
+  version.
+- **From 2.9.2 or earlier**: install it with the code above. It is a new app, so your previous settings do not go over.
 
 If Android says the app was not installed, the one you have was signed with another key: it has to be removed first, and its
 settings go with it.
