@@ -229,15 +229,3 @@ The projects, libraries and font inside the app keep their own licenses (MIT, Ap
 **Not affiliated** with Apple, Google, Samsung, Walmart (onn.) or X Corp. "Liquid Glass", "Apple TV", "Google
 TV", "Android TV", "onn." and the other names and logos shown belong to their owners and are used only to
 describe compatibility or to link to an account.
-
-## Support
-
-Everything here is free. Want to say thanks? 😊
-
-**BTC or USDT, on BNB Smart Chain (BEP20) only**:
-
-```
-0x612bd350dd82edc6772b375a5c534540439a9ef7
-```
-
-> ⚠ Send on **BEP20 (BSC)** only. This address does not take Bitcoin sent on the Bitcoin network.
